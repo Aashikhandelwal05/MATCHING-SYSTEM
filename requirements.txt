@@ -1,13 +1,22 @@
+# Core web framework
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
-sqlmodel==0.0.22
-pydantic==2.10.3
-pydantic-settings==2.6.1
-sentence-transformers==3.3.1
-numpy==1.26.4
-scikit-learn==1.5.2
-python-multipart==0.0.20
-httpx==0.28.1
-pytest==8.3.4
-pytest-asyncio==0.24.0
-anyio==4.6.2
+
+# ORM / Database
+# sqlmodel 0.0.48 requires pydantic>=2.11; keep both loose so pip resolves correctly
+sqlmodel>=0.0.48
+pydantic>=2.11.0
+pydantic-settings>=2.6.1
+
+# Embedding — use 3.x series for stability; numpy/torch chosen by pip per Python version
+sentence-transformers>=3.3.1,<4.0
+numpy>=1.26.4
+scikit-learn>=1.5.2
+
+# API utilities
+python-multipart>=0.0.20
+httpx>=0.28.1
+
+# Testing
+pytest>=8.3.4
+anyio>=4.6.2

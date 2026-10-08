@@ -7,7 +7,7 @@ import json
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile, status
 from sqlmodel import Session, select
 
 from app.database import get_session
@@ -106,8 +106,8 @@ async def get_service(service_id: int, session: Session = Depends(get_session)) 
     return ServiceRead.model_validate(svc)
 
 
-@router.delete("/{service_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_service(service_id: int, request: Request, session: Session = Depends(get_session)) -> None:
+@router.delete("/{service_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
+async def delete_service(service_id: int, request: Request, session: Session = Depends(get_session)) -> Response:
     """Delete a service and remove it from the in-memory vector store."""
     from app.models import Embedding
     svc = session.get(Service, service_id)
@@ -124,3 +124,4 @@ async def delete_service(service_id: int, request: Request, session: Session = D
 
     session.delete(svc)
     session.commit()
+    return Response(status_code=204)

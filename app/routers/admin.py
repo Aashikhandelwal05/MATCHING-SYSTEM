@@ -1,7 +1,7 @@
 """Admin endpoints: create and remove service overrides (pin / hide)."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlmodel import Session, select
 
 from app.database import get_session
@@ -31,8 +31,8 @@ async def create_override(body: OverrideCreate, session: Session = Depends(get_s
     return OverrideRead.model_validate(override)
 
 
-@router.delete("/override/{service_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_override(service_id: int, session: Session = Depends(get_session)) -> None:
+@router.delete("/override/{service_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
+async def delete_override(service_id: int, session: Session = Depends(get_session)) -> Response:
     """Remove the active override for a service."""
     overrides = session.exec(select(Override).where(Override.service_id == service_id)).all()
     if not overrides:
@@ -40,3 +40,4 @@ async def delete_override(service_id: int, session: Session = Depends(get_sessio
     for ov in overrides:
         session.delete(ov)
     session.commit()
+    return Response(status_code=204)
