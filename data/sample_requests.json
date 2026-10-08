@@ -1,0 +1,112 @@
+[
+  {
+    "customer_ref": "REQ-CUST-001",
+    "service_needed": "Home deep cleaning for 3BHK flat before Diwali",
+    "city": "Jaipur",
+    "duration_hours": 4.0,
+    "budget": 2500.0,
+    "timeline": "this weekend",
+    "notes": "Need kitchen and 2 bathrooms scrubbed thoroughly",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-002",
+    "service_needed": "Urgent water pipe burst repair and tap replacement",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 1500.0,
+    "timeline": "today",
+    "notes": "Main bathroom pipe leaking heavily",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-003",
+    "service_needed": "Online Class 10 CBSE mathematics tutoring",
+    "city": "Bengaluru",
+    "duration_hours": 3.0,
+    "budget": 3000.0,
+    "timeline": "flexible",
+    "notes": "Remote sessions preferred for algebra and geometry",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-004",
+    "service_needed": "E-commerce store design and Shopify launch",
+    "city": "Jaipur",
+    "duration_hours": 20.0,
+    "budget": 35000.0,
+    "timeline": "this month",
+    "notes": "Need modern UI and payment gateway setup",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-005",
+    "service_needed": "Electrical short circuit troubleshooting and wiring",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 1600.0,
+    "timeline": "urgent",
+    "notes": "Tripping MCB in living room",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-006",
+    "service_needed": "Wedding candidate photography and couple shoot",
+    "city": "Jaipur",
+    "duration_hours": 10.0,
+    "budget": 22000.0,
+    "timeline": "next week",
+    "notes": "Full day coverage with photo album",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-007",
+    "service_needed": "Personal gym trainer for weight loss and diet",
+    "city": "Mumbai",
+    "duration_hours": 2.0,
+    "budget": 2000.0,
+    "timeline": "starting tomorrow",
+    "notes": "Need home workout and strength conditioning",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-008",
+    "service_needed": "need some help at home",
+    "city": "Jaipur",
+    "duration_hours": 2.0,
+    "budget": 2000.0,
+    "timeline": "soon",
+    "notes": "Looking for domestic home assistance",
+    "limit": 5,
+    "include_ineligible": false
+  },
+  {
+    "customer_ref": "REQ-CUST-009",
+    "service_needed": "Complete car AC gas refill and servicing",
+    "city": "Delhi",
+    "duration_hours": 5.0,
+    "budget": 400.0,
+    "timeline": "today",
+    "notes": "Cooling is very low",
+    "limit": 5,
+    "include_ineligible": true
+  },
+  {
+    "customer_ref": "REQ-CUST-010",
+    "service_needed": "Property document legal verification and deed review",
+    "city": "Hyderabad",
+    "duration_hours": 2.0,
+    "budget": 5000.0,
+    "timeline": "this week",
+    "notes": "Check encumbrance certificate for flat registration",
+    "limit": 5,
+    "include_ineligible": false
+  }
+]

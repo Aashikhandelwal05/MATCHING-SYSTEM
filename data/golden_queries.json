@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "service_needed": "Deep cleaning of residential apartment kitchen and bathrooms",
+    "city": "Jaipur",
+    "duration_hours": 3.0,
+    "budget": 2500.0,
+    "notes": "Scrub kitchen tiles and sanitize bathrooms",
+    "relevant_categories": [
+      "Home Cleaning"
+    ]
+  },
+  {
+    "id": 2,
+    "service_needed": "Sofa fabric shampooing and living room carpet wash",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 1500.0,
+    "notes": "Remove stubborn stain spots",
+    "relevant_categories": [
+      "Home Cleaning"
+    ]
+  },
+  {
+    "id": 3,
+    "service_needed": "Fix emergency bathroom drainage choke and leaking pipe",
+    "city": "Jaipur",
+    "duration_hours": 2.0,
+    "budget": 1800.0,
+    "notes": "Water is overflowing from drain",
+    "relevant_categories": [
+      "Plumbing"
+    ]
+  },
+  {
+    "id": 4,
+    "service_needed": "New sanitaryware and luxury shower panel installation",
+    "city": "Delhi",
+    "duration_hours": 3.0,
+    "budget": 2500.0,
+    "notes": "Modern bathroom tap fittings",
+    "relevant_categories": [
+      "Plumbing"
+    ]
+  },
+  {
+    "id": 5,
+    "service_needed": "Home rewiring and circuit breaker electrical tripping repair",
+    "city": "Jaipur",
+    "duration_hours": 2.0,
+    "budget": 1800.0,
+    "notes": "Sparks from main switchboard",
+    "relevant_categories": [
+      "Electrical Repair"
+    ]
+  },
+  {
+    "id": 6,
+    "service_needed": "Ceiling fan installation and smart Wi-Fi switch setup",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 1500.0,
+    "notes": "Connect switches to home automation",
+    "relevant_categories": [
+      "Electrical Repair"
+    ]
+  },
+  {
+    "id": 7,
+    "service_needed": "Private tutor for 10th grade CBSE math and science",
+    "city": "Jaipur",
+    "duration_hours": 2.0,
+    "budget": 2000.0,
+    "notes": "Focus on arithmetic and physics numericals",
+    "relevant_categories": [
+      "Home Tutoring"
+    ]
+  },
+  {
+    "id": 8,
+    "service_needed": "High school physics coach for engineering JEE entrance",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 2200.0,
+    "notes": "Advanced mechanics and electromagnetism coaching",
+    "relevant_categories": [
+      "Home Tutoring"
+    ]
+  },
+  {
+    "id": 9,
+    "service_needed": "Custom responsive corporate website development in Next.js",
+    "city": "Jaipur",
+    "duration_hours": 20.0,
+    "budget": 35000.0,
+    "notes": "Fast SEO friendly company landing page",
+    "relevant_categories": [
+      "Web Design"
+    ]
+  },
+  {
+    "id": 10,
+    "service_needed": "Shopify store setup for apparel brand with payments",
+    "city": "Bengaluru",
+    "duration_hours": 15.0,
+    "budget": 30000.0,
+    "notes": "Configure payment gateways and product catalogue",
+    "relevant_categories": [
+      "Web Design"
+    ]
+  },
+  {
+    "id": 11,
+    "service_needed": "Traditional wedding photography and candid couple portraits",
+    "city": "Jaipur",
+    "duration_hours": 12.0,
+    "budget": 24000.0,
+    "notes": "Full evening reception shoot with album",
+    "relevant_categories": [
+      "Photography"
+    ]
+  },
+  {
+    "id": 12,
+    "service_needed": "Commercial studio product photography for e-commerce catalog",
+    "city": "Delhi",
+    "duration_hours": 8.0,
+    "budget": 15000.0,
+    "notes": "Clean white background lighting for cosmetics",
+    "relevant_categories": [
+      "Photography"
+    ]
+  },
+  {
+    "id": 13,
+    "service_needed": "Personal fitness trainer for weight loss and muscle strength",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 2500.0,
+    "notes": "Personalized workout and calorie diet guidance",
+    "relevant_categories": [
+      "Fitness Training"
+    ]
+  },
+  {
+    "id": 14,
+    "service_needed": "Morning yoga trainer for flexibility and posture correction",
+    "city": "Jaipur",
+    "duration_hours": 2.0,
+    "budget": 1800.0,
+    "notes": "Breathwork and gentle joint mobility",
+    "relevant_categories": [
+      "Fitness Training"
+    ]
+  },
+  {
+    "id": 15,
+    "service_needed": "Legal review of property sale deed and title check",
+    "city": "Delhi",
+    "duration_hours": 2.0,
+    "budget": 5000.0,
+    "notes": "Scrutiny of land registry papers and encumbrances",
+    "relevant_categories": [
+      "Legal Consultation"
+    ]
+  },
+  {
+    "id": 16,
+    "service_needed": "Startup legal advice for founders agreement and IP registration",
+    "city": "Bengaluru",
+    "duration_hours": 2.0,
+    "budget": 6000.0,
+    "notes": "Drafting shareholder contracts and NDA",
+    "relevant_categories": [
+      "Legal Consultation"
+    ]
+  },
+  {
+    "id": 17,
+    "service_needed": "Royal North Indian wedding dinner buffet with live tandoor",
+    "city": "Jaipur",
+    "duration_hours": 8.0,
+    "budget": 28000.0,
+    "notes": "Rich vegetarian feast for 100 guests",
+    "relevant_categories": [
+      "Catering"
+    ]
+  },
+  {
+    "id": 18,
+    "service_needed": "Corporate conference lunch buffet and tea snack boxes",
+    "city": "Delhi",
+    "duration_hours": 6.0,
+    "budget": 18000.0,
+    "notes": "Multi-cuisine executive lunch setup",
+    "relevant_categories": [
+      "Catering"
+    ]
+  },
+  {
+    "id": 19,
+    "service_needed": "Periodic car servicing with engine oil swap and brake check",
+    "city": "Jaipur",
+    "duration_hours": 5.0,
+    "budget": 6000.0,
+    "notes": "Hatchback periodic maintenance and filter swap",
+    "relevant_categories": [
+      "Car Repair"
+    ]
+  },
+  {
+    "id": 20,
+    "service_needed": "Car air conditioning overhaul and synthetic gas recharge",
+    "city": "Delhi",
+    "duration_hours": 4.0,
+    "budget": 4500.0,
+    "notes": "AC cooling coil inspection and leak test",
+    "relevant_categories": [
+      "Car Repair"
+    ]
+  }
+]
