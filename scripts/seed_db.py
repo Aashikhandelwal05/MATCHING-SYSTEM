@@ -1,81 +1,69 @@
+"""seed_db.py – loads data/services.csv into the database.
+
+Safe to run multiple times (skips existing service codes).
+Usage:
+    python scripts/seed_db.py
+"""
+from __future__ import annotations
+
 import csv
 import sys
 from pathlib import Path
 
-# Add project root to path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Allow running from project root
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlmodel import Session, select
-from app.config import get_settings
+
+from app.config import settings
 from app.database import create_db_and_tables, engine
-from app.models import EmbeddingRecord, Service
-from app.services.embedding import get_embedding_backend
-from app.services.vector_store import get_vector_store
+from app.models import Service
+from app.schemas import ServiceCreate
+from app.services.embedding import get_backend
+from app.services.ingestion_service import ingest_service
+from app.services.vector_store import VectorStore
 
 
-def seed_database(csv_path: str = "data/services.csv") -> None:
-    path = Path(csv_path)
-    if not path.exists():
-        print(f"Error: {csv_path} does not exist. Run scripts/generate_dummy_data.py first.")
-        sys.exit(1)
+DATA_FILE = Path(__file__).parent.parent / "data" / "services.csv"
 
+
+def main() -> None:
     create_db_and_tables()
-    settings = get_settings()
-    backend = get_embedding_backend()
+    backend = get_backend(settings.embedding_backend, settings.embedding_model)
+    store = VectorStore()
 
     inserted = 0
     skipped = 0
 
-    with open(path, mode="r", encoding="utf-8") as f:
+    with open(DATA_FILE, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
-        with Session(engine) as session:
-            for row in reader:
-                code = row["code"].strip()
-                existing = session.exec(select(Service).where(Service.code == code)).first()
-                if existing:
-                    skipped += 1
-                    continue
+        rows = list(reader)
 
-                service = Service(
-                    code=code,
-                    name=row["name"].strip(),
-                    category=row["category"].strip(),
-                    description=row["description"].strip(),
-                    provider_name=row["provider_name"].strip(),
-                    city=row["city"].strip(),
-                    remote_available=str(row["remote_available"]).strip().lower() in ("true", "1", "yes"),
-                    price_type=row["price_type"].strip().lower(),
-                    price=float(row["price"]),
-                    min_duration_hours=float(row["min_duration_hours"]),
-                    max_duration_hours=float(row["max_duration_hours"]),
-                    available=str(row["available"]).strip().lower() in ("true", "1", "yes"),
-                    available_days=row["available_days"].strip(),
-                    rating=float(row["rating"]),
-                )
-                session.add(service)
-                session.commit()
-                session.refresh(service)
+    with Session(engine) as session:
+        for row in rows:
+            # Coerce types from CSV strings
+            for bool_field in ("remote_available", "available"):
+                row[bool_field] = row[bool_field].strip().lower() in ("true", "1", "yes")
+            for float_field in ("price", "min_duration_hours", "max_duration_hours", "rating"):
+                row[float_field] = float(row[float_field])
 
-                # Generate embedding
-                embed_text = f"{service.name}. {service.category}. {service.description}"
-                vec = backend.embed([embed_text])[0]
+            existing = session.exec(select(Service).where(Service.code == row["code"])).first()
+            if existing:
+                skipped += 1
+                continue
 
-                emb_record = EmbeddingRecord(
-                    record_id=service.id,
-                    record_type="service",
-                    vector=vec.tobytes(),
-                    model_version=getattr(backend, "model_name", "dummy"),
-                )
-                session.add(emb_record)
-                session.commit()
-                inserted += 1
+            try:
+                body = ServiceCreate.model_validate(row)
+            except Exception as exc:
+                print(f"  SKIP bad row {row.get('code', '?')}: {exc}")
+                continue
 
-            # Refresh vector store
-            vector_store = get_vector_store()
-            vector_store.load_from_db(session)
+            ingest_service(body, session, store, backend)
+            inserted += 1
+            print(f"  Inserted {body.code}")
 
-    print(f"Seeding completed: {inserted} services inserted, {skipped} services skipped. Vector store count: {vector_store.count()}")
+    print(f"\nDone. Inserted: {inserted}, Skipped (already exist): {skipped}")
 
 
 if __name__ == "__main__":
-    seed_database()
+    main()
