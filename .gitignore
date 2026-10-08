@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# Model Caches
+.cache/
+huggingface/
+models/
