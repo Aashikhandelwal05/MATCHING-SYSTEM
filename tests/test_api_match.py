@@ -129,7 +129,7 @@ def test_match_negative_budget_422(client):
 def test_match_limit_out_of_range_422(client):
     resp = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 0}, headers=API_HEADERS)
     assert resp.status_code == 422
-    resp2 = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 101}, headers=API_HEADERS)
+    resp2 = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 501}, headers=API_HEADERS)
     assert resp2.status_code == 422
 
 
