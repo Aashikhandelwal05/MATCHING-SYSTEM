@@ -9,7 +9,8 @@ router = APIRouter(tags=["health"])
 
 
 @router.get("/health", response_model=HealthResponse)
-async def health(request: Request) -> HealthResponse:
+@router.get("/api/v1/health", response_model=HealthResponse)
+def health(request: Request) -> HealthResponse:
     """Returns service status and number of loaded service embeddings."""
     store = request.app.state.vector_store
     backend = request.app.state.embedding_backend

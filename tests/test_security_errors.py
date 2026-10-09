@@ -34,6 +34,23 @@ def test_health_endpoint_no_key_required(client):
     assert resp.status_code == 200
 
 
+def test_versioned_health_endpoint_no_key_required(client):
+    resp = client.get("/api/v1/health")
+    assert resp.status_code == 200
+
+
+def test_openapi_declares_api_key_header_security_scheme(client):
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    schemes = response.json()["components"]["securitySchemes"]
+    assert any(
+        scheme["type"] == "apiKey"
+        and scheme["in"] == "header"
+        and scheme["name"] == "X-API-Key"
+        for scheme in schemes.values()
+    )
+
+
 # ── Input validation ──────────────────────────────────────────────────────────
 
 def test_bad_body_returns_422(client):
