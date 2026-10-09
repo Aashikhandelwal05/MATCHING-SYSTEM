@@ -23,7 +23,7 @@ router = APIRouter(prefix="/match", tags=["match"], dependencies=[Depends(requir
 
 
 @router.post("", response_model=MatchResponse)
-async def match(body: MatchRequest, request: Request, session: Session = Depends(get_session)) -> MatchResponse:
+def match(body: MatchRequest, request: Request, session: Session = Depends(get_session)) -> MatchResponse:
     """Run the 5-step matching pipeline and return ranked results."""
     t0 = time.monotonic()
 

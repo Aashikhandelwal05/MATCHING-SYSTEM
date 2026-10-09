@@ -25,7 +25,7 @@ _MAX_ROWS = 1000
 
 
 @router.post("", response_model=ServiceRead, status_code=status.HTTP_201_CREATED)
-async def create_service(body: ServiceCreate, request: Request, session: Session = Depends(get_session)) -> ServiceRead:
+def create_service(body: ServiceCreate, request: Request, session: Session = Depends(get_session)) -> ServiceRead:
     """Add a single service.  Returns 409 if the service code already exists."""
     existing = session.exec(select(Service).where(Service.code == body.code)).first()
     if existing:
@@ -36,9 +36,9 @@ async def create_service(body: ServiceCreate, request: Request, session: Session
 
 
 @router.post("/bulk", response_model=BulkUploadResponse)
-async def bulk_upload(request: Request, file: UploadFile = File(...), session: Session = Depends(get_session)) -> BulkUploadResponse:
+def bulk_upload(request: Request, file: UploadFile = File(...), session: Session = Depends(get_session)) -> BulkUploadResponse:
     """Upload a CSV or JSON file of services (max 5 MB, max 1000 rows)."""
-    raw = await file.read()
+    raw = file.file.read()
     if len(raw) > _MAX_BYTES:
         raise HTTPException(status_code=413, detail="File exceeds 5 MB limit.")
 
@@ -98,7 +98,7 @@ async def bulk_upload(request: Request, file: UploadFile = File(...), session: S
 
 
 @router.get("/{service_id}", response_model=ServiceRead)
-async def get_service(service_id: int, session: Session = Depends(get_session)) -> ServiceRead:
+def get_service(service_id: int, session: Session = Depends(get_session)) -> ServiceRead:
     """Retrieve a single service by ID."""
     svc = session.get(Service, service_id)
     if svc is None:
@@ -107,7 +107,7 @@ async def get_service(service_id: int, session: Session = Depends(get_session)) 
 
 
 @router.delete("/{service_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
-async def delete_service(service_id: int, request: Request, session: Session = Depends(get_session)) -> Response:
+def delete_service(service_id: int, request: Request, session: Session = Depends(get_session)) -> Response:
     """Delete a service and remove it from the in-memory vector store."""
     from app.models import Embedding
     svc = session.get(Service, service_id)

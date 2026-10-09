@@ -13,7 +13,7 @@ router = APIRouter(prefix="/feedback", tags=["feedback"], dependencies=[Depends(
 
 
 @router.post("", response_model=FeedbackRead, status_code=status.HTTP_201_CREATED)
-async def post_feedback(body: FeedbackCreate, session: Session = Depends(get_session)) -> FeedbackRead:
+def post_feedback(body: FeedbackCreate, session: Session = Depends(get_session)) -> FeedbackRead:
     """Record a user action (click, save, accept, reject) on a match result."""
     match = session.get(MatchResult, body.match_id)
     if match is None:

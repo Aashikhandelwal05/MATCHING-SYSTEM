@@ -13,7 +13,7 @@ router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(requir
 
 
 @router.post("/override", response_model=OverrideRead, status_code=status.HTTP_201_CREATED)
-async def create_override(body: OverrideCreate, session: Session = Depends(get_session)) -> OverrideRead:
+def create_override(body: OverrideCreate, session: Session = Depends(get_session)) -> OverrideRead:
     """Pin or hide a service.  Replaces any existing override for that service."""
     svc = session.get(Service, body.service_id)
     if svc is None:
@@ -32,7 +32,7 @@ async def create_override(body: OverrideCreate, session: Session = Depends(get_s
 
 
 @router.delete("/override/{service_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
-async def delete_override(service_id: int, session: Session = Depends(get_session)) -> Response:
+def delete_override(service_id: int, session: Session = Depends(get_session)) -> Response:
     """Remove the active override for a service."""
     overrides = session.exec(select(Override).where(Override.service_id == service_id)).all()
     if not overrides:
