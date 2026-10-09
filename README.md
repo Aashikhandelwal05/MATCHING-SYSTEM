@@ -153,13 +153,36 @@ Auth header: `X-API-Key: <your_api_key>`
 
 ---
 
+## Security
+
+`API_KEY` is required; the application will not start when it is missing or empty. Generate a key with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Set the generated value as `API_KEY` in `.env`. In Swagger at `/docs`, select **Authorize**, enter the key in the `X-API-Key` field, and authorize requests. Version 1 intentionally runs with a single Uvicorn worker because its vector store is held in process memory.
+
+---
+
+## Future Improvements
+
+- Alembic database migrations.
+- PostgreSQL with pgvector and one shared vector index.
+- Rate limiting and role-based admin access.
+- Background jobs for bulk imports.
+- Metrics and CI security scans.
+- Optional LLM-written explanations, with the rule-based explanations as the fallback.
+
+---
+
 ## curl Examples
 
 ### 1. Match Request
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/match \
-  -H "X-API-Key: th_secret_api_key_2026" \
+  -H "X-API-Key: <your-api-key>" \
   -H "Content-Type: application/json" \
   -d '{
     "service_needed": "I need a plumber to fix a water leak",
@@ -173,7 +196,7 @@ curl -X POST http://localhost:8000/api/v1/match \
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/records/bulk \
-  -H "X-API-Key: th_secret_api_key_2026" \
+  -H "X-API-Key: <your-api-key>" \
   -F "file=@data/services.csv"
 ```
 
@@ -181,7 +204,7 @@ curl -X POST http://localhost:8000/api/v1/records/bulk \
 
 ```bash
 curl -X POST http://localhost:8000/api/v1/feedback \
-  -H "X-API-Key: th_secret_api_key_2026" \
+  -H "X-API-Key: <your-api-key>" \
   -H "Content-Type: application/json" \
   -d '{"match_id": 1, "action": "accept"}'
 ```
