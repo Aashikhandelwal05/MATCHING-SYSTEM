@@ -1,7 +1,7 @@
 """Application configuration via environment variables and .env file."""
 from __future__ import annotations
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Security
-    api_key: str = "th_secret_api_key_2026"
+    api_key: str = Field(..., min_length=1, description="API_KEY environment variable is required and cannot be empty.")
 
     # Database
     database_url: str = "sqlite:///./matching_system.db"

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,11 +23,15 @@ DATA_FILE = Path(__file__).parent.parent / "data" / "sample_requests.json"
 def main() -> None:
     parser = argparse.ArgumentParser(description="Demo: send sample match requests")
     parser.add_argument("--base-url", default="http://localhost:8000")
-    parser.add_argument("--api-key", default="th_secret_api_key_2026")
     args = parser.parse_args()
 
+    api_key = os.getenv("API_KEY")
+    if not api_key:
+        print("API_KEY environment variable is required. Set it before running this demo.")
+        sys.exit(1)
+
     requests_data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    headers = {"X-API-Key": args.api_key}
+    headers = {"X-API-Key": api_key}
 
     for i, req in enumerate(requests_data, 1):
         print(f"\n{'='*60}")
