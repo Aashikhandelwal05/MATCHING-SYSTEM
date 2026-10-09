@@ -62,45 +62,6 @@ def _duration_fit(duration: float, min_dur: float, max_dur: float) -> float:
     return max(0.0, min(1.0, raw))
 
 
-def compute_score(
-    filter_result: FilterResult,
-    similarity: float,
-    request_city: str,
-    duration_hours: float,
-) -> RankedResult:
-    svc = filter_result.service
-    tc = filter_result.total_cost
-
-    ps = _price_score(tc, filter_result.service.price)  # price vs budget
-    # Re-compute with actual budget from request (passed through total_cost)
-    # Note: total_cost already includes duration. We use that directly.
-    ps = _price_score(tc, tc / max(tc, 1e-9))  # placeholder, corrected below
-    ls = _location_score(svc.city, request_city, svc.remote_available)
-    rs = _rating_score(svc.rating)
-    df = _duration_fit(duration_hours, svc.min_duration_hours, svc.max_duration_hours)
-
-    # Correct price_score: use budget passed via filter_result (stored externally)
-    # We'll recompute in rank_results where we have the budget.
-    weighted = (
-        settings.w_similarity * similarity
-        + settings.w_price * ps
-        + settings.w_location * ls
-        + settings.w_rating * rs
-        + settings.w_duration * df
-    )
-    final_score = round(100.0 * weighted, 2)
-
-    return RankedResult(
-        filter_result=filter_result,
-        similarity=similarity,
-        score=final_score,
-        price_score=ps,
-        location_score=ls,
-        rating_score=rs,
-        duration_fit=df,
-    )
-
-
 def rank_results(
     filter_results: list[FilterResult],
     similarities: list[float],
