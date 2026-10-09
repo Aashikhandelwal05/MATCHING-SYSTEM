@@ -213,8 +213,8 @@ def generate_services() -> list[dict]:
         available_days = rng.choice(AVAILABLE_DAYS_OPTIONS)
         provider = rng.choice(PROVIDERS)
 
-        # Default availability: 90% true
-        available = rng.random() < 0.90
+        # Keep exactly the six explicit unavailable edge cases below.
+        available = True
 
         # EDGE CASE: Narrow duration range (min == max) – apply to SVC-015 and SVC-033
         if code in ("SVC-015", "SVC-033"):  # Appliance install, Studio Photography

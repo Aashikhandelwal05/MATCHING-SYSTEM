@@ -1,61 +1,61 @@
 code,name,category,description,provider_name,city,remote_available,price_type,price,min_duration_hours,max_duration_hours,available,available_days,rating
-SVC-001,Deep Home Cleaning,Home Cleaning,Comprehensive deep cleaning of 2BHK and 3BHK flats including kitchen and bathroom sanitization.,Swift Care,Jaipur,False,hourly,382.51,1.2,6.9,True,Mon-Sun,4.4
-SVC-002,Eco-friendly Kitchen Cleaning,Home Cleaning,Intensive kitchen cleaning and degreasing with eco-friendly certified agents.,Royal Hands,Delhi,False,hourly,309.53,1.1,4.9,True,Mon-Sun,4.2
-SVC-003,Bathroom Sanitization Service,Home Cleaning,High-pressure steam cleaning and anti-bacterial disinfection for modern bathrooms.,Heritage Guild,Mumbai,False,hourly,510.4,1.4,5.8,False,Mon-Fri,3.7
-SVC-004,Sofa and Carpet Shampooing,Home Cleaning,Professional fabric sofa and wool carpet wet extraction cleaning.,Elite Pulse,Mumbai,False,hourly,402.08,1.2,7.8,True,Mon-Fri,3.8
-SVC-005,Post-Construction Cleanup,Home Cleaning,"Heavy-duty debris, paint spot removal, and floor scrubbing for newly renovated homes.",Vanguard Force,Jaipur,False,hourly,554.25,1.6,7.2,True,Mon-Sun,4.4
-SVC-006,Express Dusting and Mopping,Home Cleaning,,Swift Care,Hyderabad,False,hourly,413.56,1.6,7.3,True,Mon-Sat,4.3
-SVC-007,Pipeline Leak Detection & Repair,Plumbing,Acoustic leak detection and swift repair of hidden internal pipelines.,Reliable Assist,Jaipur,False,hourly,427.82,1.7,7.1,True,Mon-Fri,4.9
-SVC-008,Emergency Leak Repair,Plumbing,Rapid response water pipe burst and drainage blockage resolution.,QuickFix Plumbers,Delhi,False,hourly,581.36,1.8,4.7,True,Mon-Sun,3.8
-SVC-009,Emergency Leak Repair,Plumbing,Swift emergency pipeline and faucet fix by master certified plumbers.,Citywide Plumbing Solutions,Mumbai,False,hourly,673.42,1.1,6.5,True,Mon-Fri,4.1
-SVC-010,Bathroom Fitting & Fixture Setup,Plumbing,"Installation of luxury faucets, geysers, shower panels, and sanitaryware.",Elite Pulse,Delhi,False,hourly,2800.0,1.9,6.8,True,Mon-Sat,3.6
-SVC-011,Water Tank Cleaning & Maintenance,Plumbing,Multi-stage automated pressure wash and UV treatment for domestic overhead tanks.,Urban Hero,Jaipur,False,hourly,412.84,1.3,5.1,True,Mon-Sun,3.6
-SVC-012,Drain Unblocking and Descaling,Plumbing,Heavy mechanical snake clearing of persistent kitchen and storm water drains.,Zenith Hub,Jaipur,False,hourly,599.69,1.9,6.6,False,Mon-Fri,3.4
-SVC-013,Full Home Electrical Inspection,Electrical Repair,"Thorough wiring audit, earthing test, and circuit breaker health verification.",Metro Works,Mumbai,False,hourly,669.49,1.7,5.7,True,Mon-Sat,4.2
-SVC-014,Short Circuit & Wiring Repair,Electrical Repair,"Immediate diagnosis and rewiring for blown fuses, trips, and hazardous sparks.",Metro Works,Hyderabad,False,hourly,469.17,1.5,7.0,True,Mon-Fri,4.7
-SVC-015,Appliance & AC Installation,Electrical Repair,"Wall mounting, conduit drilling, and electrical wiring for air conditioners and appliances.",Elite Pulse,Bengaluru,False,hourly,611.08,2.0,2.0,True,Mon-Sun,4.9
-SVC-016,Ceiling Fan & Chandelier Hanging,Electrical Repair,Secure ceiling hook installation and balanced motor wiring for lights and fans.,QuickFix Services,Hyderabad,False,hourly,830.39,1.0,6.9,True,Mon-Sun,4.4
-SVC-017,Inverter & Battery Backup Setup,Electrical Repair,Installation and load balancing of home UPS inverters with dual battery banks.,QuickFix Services,Bengaluru,False,hourly,570.09,1.3,4.6,True,Mon-Sun,3.2
-SVC-018,Smart Switch Automation Retrofit,Electrical Repair,Upgrade existing electrical boards with Wi-Fi enabled touch smart switches.,QuickFix Services,Hyderabad,False,hourly,780.98,1.5,4.4,True,Mon-Sun,4.3
-SVC-019,Class 10 CBSE Math & Science,Home Tutoring,Concept-first tutoring with weekly mock tests and personalized doubt-clearing sessions.,Bright Star,Delhi,True,hourly,833.76,1.5,7.1,True,Mon-Fri,4.1
-SVC-020,Class 12 Physics & Chemistry JEE Prep,Home Tutoring,Advanced numerical problem solving and exam strategy for competitive engineering exams.,Ace Tech,Jaipur,True,hourly,950.37,1.9,7.3,False,Mon-Fri,3.7
-SVC-021,Spoken English & Communication Coach,Home Tutoring,"Interactive fluency drills, vocabulary expansion, and accent reduction training.",Metro Works,Pune,False,hourly,359.96,1.5,4.3,True,Mon-Fri,4.5
-SVC-022,Coding for Kids (Python & Scratch),Home Tutoring,"Fun gamified programming lessons covering logic, game loops, and algorithms.",Prime Craft,Mumbai,False,hourly,415.59,1.5,6.4,True,Mon-Sun,4.8
-SVC-023,Primary School All-Subjects Tutor,Home Tutoring,"Gentle foundational guidance in English, Hindi, and basic mathematics for young learners.",Heritage Guild,Mumbai,True,hourly,770.18,1.4,7.6,True,Mon-Fri,4.0
+SVC-001,Deep Home Cleaning,Home Cleaning,Comprehensive deep cleaning of 2BHK and 3BHK flats including kitchen and bathroom sanitization.,Urban Hero,Mumbai,False,hourly,307.5,1.3,4.9,True,Mon-Sun,4.5
+SVC-002,Eco-friendly Kitchen Cleaning,Home Cleaning,Intensive kitchen cleaning and degreasing with eco-friendly certified agents.,Urban Hero,Jaipur,False,hourly,426.58,1.0,4.9,True,Mon-Fri,4.1
+SVC-003,Bathroom Sanitization Service,Home Cleaning,High-pressure steam cleaning and anti-bacterial disinfection for modern bathrooms.,Reliable Assist,Jaipur,False,hourly,494.97,1.5,4.9,False,Mon-Fri,4.2
+SVC-004,Sofa and Carpet Shampooing,Home Cleaning,Professional fabric sofa and wool carpet wet extraction cleaning.,Alpha Services,Bengaluru,False,hourly,402.08,1.2,7.8,True,Mon-Fri,3.8
+SVC-005,Post-Construction Cleanup,Home Cleaning,"Heavy-duty debris, paint spot removal, and floor scrubbing for newly renovated homes.",Elite Pulse,Jaipur,False,hourly,554.25,1.6,7.2,True,Mon-Sun,4.4
+SVC-006,Express Dusting and Mopping,Home Cleaning,,Citywide Plumbing Solutions,Hyderabad,False,hourly,413.56,1.6,7.3,True,Mon-Sat,4.3
+SVC-007,Pipeline Leak Detection & Repair,Plumbing,Acoustic leak detection and swift repair of hidden internal pipelines.,Elite Pulse,Jaipur,False,hourly,427.82,1.7,7.1,True,Mon-Fri,4.9
+SVC-008,Emergency Leak Repair,Plumbing,Rapid response water pipe burst and drainage blockage resolution.,Golden Touch,Delhi,False,hourly,581.36,1.8,4.7,True,Mon-Sun,3.8
+SVC-009,Emergency Leak Repair,Plumbing,Swift emergency pipeline and faucet fix by master certified plumbers.,Reliable Assist,Bengaluru,False,hourly,673.42,1.1,6.5,True,Mon-Fri,4.1
+SVC-010,Bathroom Fitting & Fixture Setup,Plumbing,"Installation of luxury faucets, geysers, shower panels, and sanitaryware.",Royal Hands,Delhi,False,hourly,1400.0,1.9,6.8,True,Mon-Sat,3.6
+SVC-011,Water Tank Cleaning & Maintenance,Plumbing,Multi-stage automated pressure wash and UV treatment for domestic overhead tanks.,Bright Star,Jaipur,False,hourly,412.84,1.3,5.1,True,Mon-Sun,3.6
+SVC-012,Drain Unblocking and Descaling,Plumbing,Heavy mechanical snake clearing of persistent kitchen and storm water drains.,Metro Works,Jaipur,False,hourly,599.69,1.9,6.6,False,Mon-Fri,3.4
+SVC-013,Full Home Electrical Inspection,Electrical Repair,"Thorough wiring audit, earthing test, and circuit breaker health verification.",Metro Works,Bengaluru,False,hourly,669.49,1.7,5.7,True,Mon-Sat,4.2
+SVC-014,Short Circuit & Wiring Repair,Electrical Repair,"Immediate diagnosis and rewiring for blown fuses, trips, and hazardous sparks.",Ace Tech,Hyderabad,False,hourly,469.17,1.5,7.0,True,Mon-Fri,4.7
+SVC-015,Appliance & AC Installation,Electrical Repair,"Wall mounting, conduit drilling, and electrical wiring for air conditioners and appliances.",Citywide Care,Jaipur,False,hourly,740.24,2.0,2.0,True,Mon-Sat,4.2
+SVC-016,Ceiling Fan & Chandelier Hanging,Electrical Repair,Secure ceiling hook installation and balanced motor wiring for lights and fans.,Ace Tech,Mumbai,False,hourly,871.22,1.7,4.5,True,Mon-Sat,4.7
+SVC-017,Inverter & Battery Backup Setup,Electrical Repair,Installation and load balancing of home UPS inverters with dual battery banks.,Golden Touch,Delhi,False,hourly,546.75,1.2,4.0,True,Mon-Sun,4.4
+SVC-018,Smart Switch Automation Retrofit,Electrical Repair,Upgrade existing electrical boards with Wi-Fi enabled touch smart switches.,Citywide Care,Hyderabad,False,hourly,780.98,1.5,4.4,True,Mon-Sun,4.3
+SVC-019,Class 10 CBSE Math & Science,Home Tutoring,Concept-first tutoring with weekly mock tests and personalized doubt-clearing sessions.,QuickFix Services,Mumbai,True,hourly,833.76,1.5,7.1,True,Mon-Fri,4.1
+SVC-020,Class 12 Physics & Chemistry JEE Prep,Home Tutoring,Advanced numerical problem solving and exam strategy for competitive engineering exams.,Metro Works,Delhi,True,hourly,950.37,1.9,7.3,False,Mon-Fri,3.7
+SVC-021,Spoken English & Communication Coach,Home Tutoring,"Interactive fluency drills, vocabulary expansion, and accent reduction training.",Vanguard Force,Pune,False,hourly,359.96,1.5,4.3,True,Mon-Fri,4.5
+SVC-022,Coding for Kids (Python & Scratch),Home Tutoring,"Fun gamified programming lessons covering logic, game loops, and algorithms.",QuickFix Plumbers,Bengaluru,False,hourly,415.59,1.5,6.4,True,Mon-Sun,4.8
+SVC-023,Primary School All-Subjects Tutor,Home Tutoring,"Gentle foundational guidance in English, Hindi, and basic mathematics for young learners.",Metro Works,Bengaluru,True,hourly,770.18,1.4,7.6,True,Mon-Fri,4.0
 SVC-024,Vocal Music & Classical Harmonium,Home Tutoring,,Metro Works,Jaipur,True,hourly,687.75,1.6,4.0,True,Mon-Fri,4.4
-SVC-025,Full-Stack Business Website,Web Design,Responsive modern Next.js/React web development with SEO optimization and analytics.,Metro Works,Jaipur,True,fixed,18573.71,4.0,40.0,True,Mon-Sat,4.1
-SVC-026,Shopify E-Commerce Store Build,Web Design,"End-to-end online store design, payment gateway integration, and inventory sync.",TrueMatch Specialists,Jaipur,True,fixed,37936.46,4.0,40.0,True,Mon-Sat,4.2
-SVC-027,Landing Page UI/UX Redesign,Web Design,High-converting modern UI mockup and conversion-focused frontend implementation.,Metro Works,Bengaluru,False,fixed,14093.12,4.0,40.0,True,Mon-Sat,3.4
-SVC-028,WordPress Corporate Portal,Web Design,"Custom WordPress theme, security hardening, and fast content management setup.",Golden Touch,Delhi,True,fixed,95000.0,4.0,40.0,True,Mon-Sun,4.3
-SVC-029,SaaS Web App Dashboard Design,Web Design,Figma UI/UX design system and Tailwind CSS component library for web applications.,Swift Care,Jaipur,False,fixed,33618.96,4.0,40.0,True,Mon-Fri,3.4
-SVC-030,Personal Portfolio & Blog Setup,Web Design,Sleek personal branding portfolio website with blog CMS and contact integrations.,Heritage Guild,Delhi,True,fixed,13871.62,4.0,40.0,True,Mon-Fri,4.0
-SVC-031,Wedding & Pre-Wedding Shoot,Photography,"Candid cinematic photography, couple portraits, and color-graded photo album.",Citywide Care,Bengaluru,False,fixed,22119.34,4.0,40.0,True,Mon-Sun,3.4
-SVC-032,Corporate Event Coverage,Photography,"High-resolution corporate seminar, award ceremony, and team profile headshots.",Alpha Services,Bengaluru,False,fixed,24379.93,4.0,40.0,True,Mon-Fri,4.8
-SVC-033,Studio Product Photography,Photography,Studio strobe lit white-background product shots for Amazon and Shopify catalogues.,Elite Pulse,Delhi,False,fixed,14627.17,6.0,6.0,True,Mon-Fri,4.7
-SVC-034,Maternity & Newborn Portraiture,Photography,Gentle indoor photography session capturing tender family milestones.,Elite Pulse,Delhi,False,fixed,24706.18,4.0,40.0,True,Mon-Sat,3.7
-SVC-035,Real Estate & Interior Photography,Photography,Wide-angle HDR architectural photography showcasing interior finishes and ambient lighting.,Nexus Experts,Delhi,False,fixed,24146.35,4.0,40.0,True,Mon-Sun,4.9
-SVC-036,Fashion & Model Portfolio Shoot,Photography,Editorial outdoor lookbook and creative lifestyle portrait session.,TrueMatch Specialists,Jaipur,False,fixed,10934.16,4.0,40.0,True,Mon-Sun,4.8
-SVC-037,Personal Weight Loss Coaching,Fitness Training,Calorie-tracked resistance training and customized macro nutrition planning.,Alpha Services,Jaipur,False,hourly,813.6,1.1,5.9,True,Mon-Sun,4.8
-SVC-038,Strength & Hypertrophy Training,Fitness Training,Progressive overload barbell lifting and bodybuilding coaching.,Elite Pulse,Jaipur,False,hourly,1007.83,1.9,4.3,False,Mon-Fri,3.3
-SVC-039,Yoga & Flexibility Therapy,Fitness Training,Hatha and Vinyasa yoga postures focusing on posture correction and stress relief.,Vanguard Force,Jaipur,False,hourly,1390.29,1.2,6.4,True,Mon-Sat,4.3
-SVC-040,High-Intensity Functional Bootcamp,Fitness Training,"Cardiovascular stamina drills, kettlebell intervals, and agility workouts.",Reliable Assist,Delhi,False,hourly,816.37,1.3,6.7,True,Mon-Sat,3.7
-SVC-041,Senior Citizen Mobility & Balance,Fitness Training,Gentle low-impact joint mobility and balance preservation exercises.,Vanguard Force,Jaipur,False,hourly,1145.5,1.5,7.7,True,Mon-Fri,4.8
-SVC-042,Post-Injury Physical Rehabilitation,Fitness Training,,Citywide Care,Delhi,False,hourly,1062.99,1.1,6.2,True,Mon-Fri,4.1
-SVC-043,Property Document Legal Verification,Legal Consultation,"Title search, encumbrance certificate vetting, and sale deed verification.",Golden Touch,Pune,False,hourly,1739.05,1.2,7.3,True,Mon-Sun,4.4
-SVC-044,Startup Incorporation & Founder Agreement,Legal Consultation,"Company registration, shareholder agreement drafting, and regulatory compliance advisory.",Bright Star,Jaipur,False,hourly,1598.76,1.7,7.8,True,Mon-Fri,3.4
-SVC-045,Employment Contract & NDA Drafting,Legal Consultation,"Comprehensive legal review of labor agreements, non-competes, and NDAs.",Swift Care,Mumbai,True,hourly,1563.51,1.2,5.4,True,Mon-Sat,4.4
-SVC-046,Consumer Rights Dispute Advisory,Legal Consultation,Legal notice drafting and procedural advice for consumer protection tribunal cases.,Bright Star,Delhi,False,hourly,2692.21,1.1,5.7,True,Mon-Fri,3.7
-SVC-047,Will & Family Estate Planning,Legal Consultation,"Discreet drafting of wills, family settlements, and asset succession deeds.",Zenith Hub,Bengaluru,True,hourly,1523.91,1.7,6.2,True,Mon-Fri,3.9
-SVC-048,Intellectual Property & Trademark Filing,Legal Consultation,"Prior trademark search, objection responses, and class registration filing.",Swift Care,Jaipur,False,hourly,2807.86,1.5,7.3,True,Mon-Fri,4.2
-SVC-049,North Indian Wedding Buffet,Catering,"Royal Punjabi buffet spread featuring live tandoor, paneer delicacies, and sweets.",ProActive Team,Jaipur,False,fixed,13398.2,4.0,40.0,False,Mon-Fri,4.7
-SVC-050,Corporate Conference Lunch Spread,Catering,Hygienic box lunches and multi-course executive buffet with continental options.,Golden Touch,Jaipur,False,fixed,11988.71,4.0,40.0,True,Mon-Sun,3.4
-SVC-051,South Indian Traditional Feast,Catering,"Authentic banana leaf meal with sambar, rasam, payasam, and traditional snacks.",ProActive Team,Hyderabad,False,fixed,23987.46,4.0,40.0,True,Mon-Fri,4.8
-SVC-052,Kids Birthday Party Live Snack Stalls,Catering,"Interactive mini-burgers, artisanal pizzas, pasta station, and chocolate fountain.",Elite Pulse,Hyderabad,False,fixed,25458.52,4.0,40.0,True,Mon-Fri,4.7
-SVC-053,Cocktail Party Finger Food & Canapés,Catering,"Boutique gourmet hors d'oeuvres, cheese boards, and mocktail mixology.",Elite Pulse,Mumbai,False,fixed,13972.45,4.0,40.0,True,Mon-Sun,4.8
-SVC-054,High Tea & Evening Snack Box,Catering,"Assorted artisanal sandwiches, savory pastries, tea cakes, and masala chai.",Metro Works,Jaipur,False,fixed,24896.99,4.0,40.0,True,Mon-Fri,3.4
-SVC-055,Periodic Car General Service,Car Repair,"Engine oil change, oil filter replacement, coolant top-up, and 40-point safety check.",TrueMatch Specialists,Jaipur,False,fixed,10074.16,4.0,40.0,True,Mon-Sat,4.0
-SVC-056,Brake Pad Replacement & Disc Turning,Car Repair,"Complete brake overhaul, rotor resurfacing, and hydraulic fluid bleeding.",Metro Works,Jaipur,False,fixed,8430.35,4.0,40.0,True,Mon-Sat,3.9
-SVC-057,Car AC Overhaul & Gas Refill,Car Repair,"Compressor inspection, evaporator coil cleaning, and synthetic R134a refrigerant refill.",Royal Hands,Hyderabad,False,fixed,4430.81,4.0,40.0,True,Mon-Sat,4.3
-SVC-058,Dent Removal & Color Match Painting,Car Repair,Paintless dent removal and 3-stage polyurethane bake oven spray painting.,Alpha Services,Jaipur,False,fixed,1789.81,4.0,40.0,False,Mon-Sat,4.7
-SVC-059,Suspension & Steering Overhaul,Car Repair,"Strut replacement, tie rod bushing change, and laser wheel alignment.",Elite Pulse,Delhi,False,fixed,11827.28,4.0,40.0,True,Mon-Sun,3.3
-SVC-060,Car Battery Health Diagnostic & Swap,Car Repair,"Alternator load testing, terminal cleaning, and battery installation with warranty.",ProActive Team,Jaipur,False,fixed,9757.5,4.0,40.0,True,Mon-Sun,3.9
+SVC-025,Full-Stack Business Website,Web Design,Responsive modern Next.js/React web development with SEO optimization and analytics.,Vanguard Force,Jaipur,True,fixed,18573.71,4.0,40.0,True,Mon-Sun,4.0
+SVC-026,Shopify E-Commerce Store Build,Web Design,"End-to-end online store design, payment gateway integration, and inventory sync.",Elite Pulse,Bengaluru,False,fixed,26438.77,4.0,40.0,True,Mon-Fri,3.9
+SVC-027,Landing Page UI/UX Redesign,Web Design,High-converting modern UI mockup and conversion-focused frontend implementation.,Elite Pulse,Bengaluru,True,fixed,21155.27,4.0,40.0,True,Mon-Sun,4.3
+SVC-028,WordPress Corporate Portal,Web Design,"Custom WordPress theme, security hardening, and fast content management setup.",Zenith Hub,Jaipur,False,fixed,95000.0,4.0,40.0,True,Mon-Fri,4.1
+SVC-029,SaaS Web App Dashboard Design,Web Design,Figma UI/UX design system and Tailwind CSS component library for web applications.,Royal Hands,Jaipur,True,fixed,35983.55,4.0,40.0,True,Mon-Fri,4.7
+SVC-030,Personal Portfolio & Blog Setup,Web Design,Sleek personal branding portfolio website with blog CMS and contact integrations.,ProActive Team,Bengaluru,True,fixed,8472.25,4.0,40.0,True,Mon-Sat,3.6
+SVC-031,Wedding & Pre-Wedding Shoot,Photography,"Candid cinematic photography, couple portraits, and color-graded photo album.",Golden Touch,Delhi,False,fixed,22293.01,4.0,40.0,True,Mon-Sat,3.2
+SVC-032,Corporate Event Coverage,Photography,"High-resolution corporate seminar, award ceremony, and team profile headshots.",ProActive Team,Hyderabad,False,fixed,20702.59,4.0,40.0,True,Mon-Sun,4.4
+SVC-033,Studio Product Photography,Photography,Studio strobe lit white-background product shots for Amazon and Shopify catalogues.,Bright Star,Jaipur,False,fixed,10934.16,4.0,4.0,True,Mon-Sun,4.1
+SVC-034,Maternity & Newborn Portraiture,Photography,Gentle indoor photography session capturing tender family milestones.,Reliable Assist,Mumbai,False,fixed,15057.01,4.0,40.0,True,Mon-Fri,4.8
+SVC-035,Real Estate & Interior Photography,Photography,Wide-angle HDR architectural photography showcasing interior finishes and ambient lighting.,Metro Works,Jaipur,False,fixed,6359.22,4.0,40.0,True,Mon-Sun,4.8
+SVC-036,Fashion & Model Portfolio Shoot,Photography,Editorial outdoor lookbook and creative lifestyle portrait session.,Golden Touch,Mumbai,False,fixed,5794.83,4.0,40.0,True,Mon-Sat,4.2
+SVC-037,Personal Weight Loss Coaching,Fitness Training,Calorie-tracked resistance training and customized macro nutrition planning.,Nexus Experts,Jaipur,False,hourly,1216.19,1.2,5.6,True,Mon-Sat,4.3
+SVC-038,Strength & Hypertrophy Training,Fitness Training,Progressive overload barbell lifting and bodybuilding coaching.,Heritage Guild,Delhi,False,hourly,1251.86,1.1,5.8,False,Mon-Fri,4.9
+SVC-039,Yoga & Flexibility Therapy,Fitness Training,Hatha and Vinyasa yoga postures focusing on posture correction and stress relief.,Prime Craft,Mumbai,False,hourly,1005.88,1.1,5.4,True,Mon-Fri,3.3
+SVC-040,High-Intensity Functional Bootcamp,Fitness Training,"Cardiovascular stamina drills, kettlebell intervals, and agility workouts.",Citywide Care,Delhi,False,hourly,938.18,1.5,5.2,True,Mon-Sun,4.9
+SVC-041,Senior Citizen Mobility & Balance,Fitness Training,Gentle low-impact joint mobility and balance preservation exercises.,Golden Touch,Jaipur,False,hourly,1317.1,1.3,6.7,True,Mon-Fri,4.8
+SVC-042,Post-Injury Physical Rehabilitation,Fitness Training,,Bright Star,Jaipur,False,hourly,607.04,1.6,5.1,True,Mon-Sun,4.2
+SVC-043,Property Document Legal Verification,Legal Consultation,"Title search, encumbrance certificate vetting, and sale deed verification.",Ace Tech,Jaipur,True,hourly,1527.97,1.5,7.6,True,Mon-Fri,4.6
+SVC-044,Startup Incorporation & Founder Agreement,Legal Consultation,"Company registration, shareholder agreement drafting, and regulatory compliance advisory.",Nexus Experts,Delhi,True,hourly,1007.09,1.8,6.5,True,Mon-Sun,3.6
+SVC-045,Employment Contract & NDA Drafting,Legal Consultation,"Comprehensive legal review of labor agreements, non-competes, and NDAs.",Royal Hands,Mumbai,True,hourly,1019.34,1.1,7.5,True,Mon-Sun,4.7
+SVC-046,Consumer Rights Dispute Advisory,Legal Consultation,Legal notice drafting and procedural advice for consumer protection tribunal cases.,Prime Craft,Pune,True,hourly,1296.19,1.1,5.2,True,Mon-Fri,4.7
+SVC-047,Will & Family Estate Planning,Legal Consultation,"Discreet drafting of wills, family settlements, and asset succession deeds.",Vanguard Force,Jaipur,True,hourly,1205.59,1.8,7.5,True,Mon-Sun,3.9
+SVC-048,Intellectual Property & Trademark Filing,Legal Consultation,"Prior trademark search, objection responses, and class registration filing.",Bright Star,Hyderabad,True,hourly,1325.0,1.8,4.7,True,Mon-Fri,3.9
+SVC-049,North Indian Wedding Buffet,Catering,"Royal Punjabi buffet spread featuring live tandoor, paneer delicacies, and sweets.",Elite Pulse,Bengaluru,False,fixed,15881.12,4.0,40.0,False,Mon-Fri,3.6
+SVC-050,Corporate Conference Lunch Spread,Catering,Hygienic box lunches and multi-course executive buffet with continental options.,TrueMatch Specialists,Delhi,False,fixed,6929.39,4.0,40.0,True,Mon-Sat,4.8
+SVC-051,South Indian Traditional Feast,Catering,"Authentic banana leaf meal with sambar, rasam, payasam, and traditional snacks.",Heritage Guild,Pune,False,fixed,26911.75,4.0,40.0,True,Mon-Sat,3.9
+SVC-052,Kids Birthday Party Live Snack Stalls,Catering,"Interactive mini-burgers, artisanal pizzas, pasta station, and chocolate fountain.",Bright Star,Hyderabad,False,fixed,12699.0,4.0,40.0,True,Mon-Sun,4.9
+SVC-053,Cocktail Party Finger Food & Canapés,Catering,"Boutique gourmet hors d'oeuvres, cheese boards, and mocktail mixology.",Royal Hands,Hyderabad,False,fixed,8768.2,4.0,40.0,True,Mon-Sat,4.8
+SVC-054,High Tea & Evening Snack Box,Catering,"Assorted artisanal sandwiches, savory pastries, tea cakes, and masala chai.",Elite Pulse,Jaipur,False,fixed,16429.53,4.0,40.0,True,Mon-Sun,4.2
+SVC-055,Periodic Car General Service,Car Repair,"Engine oil change, oil filter replacement, coolant top-up, and 40-point safety check.",QuickFix Plumbers,Delhi,False,fixed,7554.17,4.0,40.0,True,Mon-Sun,3.2
+SVC-056,Brake Pad Replacement & Disc Turning,Car Repair,"Complete brake overhaul, rotor resurfacing, and hydraulic fluid bleeding.",TrueMatch Specialists,Delhi,False,fixed,2234.73,4.0,40.0,True,Mon-Fri,3.7
+SVC-057,Car AC Overhaul & Gas Refill,Car Repair,"Compressor inspection, evaporator coil cleaning, and synthetic R134a refrigerant refill.",Zenith Hub,Mumbai,False,fixed,8502.38,4.0,40.0,True,Mon-Fri,4.1
+SVC-058,Dent Removal & Color Match Painting,Car Repair,Paintless dent removal and 3-stage polyurethane bake oven spray painting.,Urban Hero,Bengaluru,False,fixed,5481.03,4.0,40.0,False,Mon-Sat,4.2
+SVC-059,Suspension & Steering Overhaul,Car Repair,"Strut replacement, tie rod bushing change, and laser wheel alignment.",Nexus Experts,Pune,False,fixed,4690.69,4.0,40.0,True,Mon-Sat,4.2
+SVC-060,Car Battery Health Diagnostic & Swap,Car Repair,"Alternator load testing, terminal cleaning, and battery installation with warranty.",Reliable Assist,Delhi,False,fixed,8594.09,4.0,40.0,True,Mon-Sun,4.8
