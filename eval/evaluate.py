@@ -20,10 +20,11 @@ from sqlmodel import Session, select
 
 from app.config import settings
 from app.database import create_db_and_tables, engine
-from app.models import Embedding, Override, Service
+from app.models import Override, Service
 from app.services.embedding import get_backend
 from app.services.explanation_service import generate_reasons
 from app.services.filter_service import apply_filters
+from app.services.ingestion_service import _service_text
 from app.services.matching_service import compute_similarities
 from app.services.ranking_service import rank_results
 from app.services.vector_store import VectorStore
@@ -88,15 +89,13 @@ async def main(backend_name: str) -> None:
             print("ERROR: No services in database. Run scripts/seed_db.py first.")
             return
 
-        svc_ids, vecs = [], []
-        for svc in services:
-            emb = session.exec(select(Embedding).where(Embedding.service_id == svc.id)).first()
-            if emb:
-                import numpy as np
-                vec = np.frombuffer(emb.vector, dtype=np.float32).copy()
-                svc_ids.append(svc.id)
-                vecs.append(vec)
-        store.load(svc_ids, vecs)
+        service_ids = [svc.id for svc in services]
+        service_texts = [
+            _service_text(svc.name, svc.category, svc.description)
+            for svc in services
+        ]
+        vectors = backend.embed(service_texts)
+        store.load(service_ids, list(vectors))
 
     golden = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
     print(f"\nEvaluating {len(golden)} queries with backend={backend_name}\n")
