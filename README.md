@@ -16,7 +16,7 @@ Service providers register their services (plumbing, tutoring, web design, etc.)
 2. **Database** — SQLModel/SQLAlchemy tables; SQLite for dev, Postgres-ready with no schema change.
 3. **Embedding** — `SentenceTransformerBackend` (real) or `DummyBackend` (offline/test); vectors stored in DB as BLOB, also kept in a NumPy matrix in RAM for fast dot-product similarity.
 4. **Pipeline** — `filter_service` → `matching_service` → `ranking_service` → `explanation_service`, all pure functions; the `match` router orchestrates them and persists every result.
-5. **API** — FastAPI with Swagger at `/docs`; all endpoints under `/api/v1` require `X-API-Key`; `/health` is public.
+5. **API** — FastAPI with Swagger at `/docs`; endpoints under `/api/v1` require `X-API-Key` except public `/api/v1/health`; `/health` is also public.
 
 ---
 
@@ -140,6 +140,7 @@ Safe to run multiple times — skips existing service codes.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET | `/health` | None | Status and services loaded |
+| GET | `/api/v1/health` | None | Same health payload (versioned URL) |
 | POST | `/api/v1/records` | ✓ | Add one service |
 | POST | `/api/v1/records/bulk` | ✓ | Bulk upload CSV or JSON (max 5 MB, 1000 rows) |
 | GET | `/api/v1/records/{id}` | ✓ | Get one service |
