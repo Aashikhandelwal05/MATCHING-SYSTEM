@@ -51,10 +51,15 @@ def bulk_upload(request: Request, file: UploadFile = File(...), session: Session
             if not isinstance(rows, list):
                 raise HTTPException(status_code=422, detail="JSON file must contain a list of objects.")
         else:
+            # Reject files with null bytes or non-printable control chars (binary garbage)
+            if b"\x00" in raw or any(b < 0x09 for b in raw):
+                raise HTTPException(status_code=422, detail="File appears to be binary or corrupt; expected UTF-8 CSV.")
             # treat as CSV by default
             text = raw.decode("utf-8")
             reader = csv.DictReader(io.StringIO(text))
             rows = [dict(r) for r in reader]
+            if not rows and not any(c.isalpha() for c in text):
+                raise HTTPException(status_code=422, detail="File appears to be binary or corrupt; expected UTF-8 CSV.")
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=422, detail=f"Could not parse file: {exc}") from exc
 
