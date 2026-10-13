@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     embedding_model: str = "all-MiniLM-L6-v2"
 
     # Similarity threshold
-    min_similarity: float = 0.20
+    min_similarity: float = 0.30
 
     # Ranking weights (must sum to 1.0)
     w_similarity: float = 0.60

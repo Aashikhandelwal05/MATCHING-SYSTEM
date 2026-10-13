@@ -10,7 +10,7 @@
   },
   {
     "service_needed": "Deep cleaning of my apartment including kitchen and bathroom",
-    "city": "Delhi",
+    "city": "Mumbai",
     "duration_hours": 4.0,
     "budget": 3000.0,
     "relevant_categories": [
@@ -19,7 +19,7 @@
   },
   {
     "service_needed": "Fix electrical short circuit and faulty wiring at home",
-    "city": "Mumbai",
+    "city": "Hyderabad",
     "duration_hours": 3.0,
     "budget": 4000.0,
     "relevant_categories": [
@@ -82,7 +82,7 @@
   },
   {
     "service_needed": "Car engine oil change and general vehicle service",
-    "city": "Jaipur",
+    "city": "Delhi",
     "duration_hours": 4.0,
     "budget": 15000.0,
     "relevant_categories": [
@@ -100,7 +100,7 @@
   },
   {
     "service_needed": "Sofa and carpet shampooing and fabric cleaning",
-    "city": "Delhi",
+    "city": "Bengaluru",
     "duration_hours": 3.0,
     "budget": 2500.0,
     "relevant_categories": [
@@ -109,7 +109,7 @@
   },
   {
     "service_needed": "Inverter installation and battery backup for home",
-    "city": "Bengaluru",
+    "city": "Delhi",
     "duration_hours": 3.0,
     "budget": 5000.0,
     "relevant_categories": [
@@ -136,7 +136,7 @@
   },
   {
     "service_needed": "Corporate event photography and team headshots",
-    "city": "Bengaluru",
+    "city": "Hyderabad",
     "duration_hours": 6.0,
     "budget": 30000.0,
     "relevant_categories": [
@@ -172,7 +172,7 @@
   },
   {
     "service_needed": "Brake pad replacement and car AC repair service",
-    "city": "Jaipur",
+    "city": "Delhi",
     "duration_hours": 5.0,
     "budget": 15000.0,
     "relevant_categories": [

@@ -1,6 +1,6 @@
 """seed_db.py – loads data/services.csv into the database.
 
-Safe to run multiple times (skips existing service codes).
+Safe to run multiple times (existing codes are not duplicated; embeddings are refreshed).
 Usage:
     python scripts/seed_db.py
 """
@@ -20,7 +20,7 @@ from app.database import create_db_and_tables, engine
 from app.models import Service
 from app.schemas import ServiceCreate
 from app.services.embedding import get_backend
-from app.services.ingestion_service import ingest_service
+from app.services.ingestion_service import ingest_service, refresh_service_embedding
 from app.services.vector_store import VectorStore
 
 
@@ -33,6 +33,7 @@ def main() -> None:
     store = VectorStore()
 
     inserted = 0
+    refreshed = 0
     skipped = 0
 
     with open(DATA_FILE, newline="", encoding="utf-8") as f:
@@ -49,7 +50,8 @@ def main() -> None:
 
             existing = session.exec(select(Service).where(Service.code == row["code"])).first()
             if existing:
-                skipped += 1
+                refresh_service_embedding(existing, session, store, backend)
+                refreshed += 1
                 continue
 
             try:
@@ -62,7 +64,7 @@ def main() -> None:
             inserted += 1
             print(f"  Inserted {body.code}")
 
-    print(f"\nDone. Inserted: {inserted}, Skipped (already exist): {skipped}")
+    print(f"\nDone. Inserted: {inserted}, Refreshed embeddings: {refreshed}, Skipped: {skipped}")
 
 
 if __name__ == "__main__":

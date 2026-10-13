@@ -68,7 +68,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="Matching System – TechHertz Innovations Pvt. Ltd.",
+        title="Matching System",
         description="Service provider matching API",
         version="1.0.0",
         lifespan=lifespan,

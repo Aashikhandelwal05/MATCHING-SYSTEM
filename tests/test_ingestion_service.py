@@ -7,7 +7,11 @@ from sqlmodel import Session, SQLModel, create_engine, StaticPool, select
 from app.models import Service, Embedding
 from app.schemas import ServiceCreate
 from app.services.embedding import DummyBackend
-from app.services.ingestion_service import ingest_service
+from app.services.ingestion_service import (
+    _service_text,
+    ingest_service,
+    refresh_service_embedding,
+)
 from app.services.vector_store import VectorStore
 
 
@@ -68,6 +72,31 @@ def test_duplicate_ingest_raises_db_error(fresh_env):
     ingest_service(body, session, store, backend)
     with pytest.raises(Exception):
         ingest_service(body, session, store, backend)
+
+
+def test_service_text_puts_category_first():
+    text = _service_text("Deep Home Cleaning", "Home Cleaning", "Kitchen and bathroom sanitization.")
+    assert text.startswith("Home Cleaning service:")
+    assert "Deep Home Cleaning" in text
+    assert "Kitchen and bathroom sanitization." in text
+
+
+def test_refresh_service_embedding_updates_stored_vector(fresh_env):
+    session, store, backend = fresh_env
+    svc = ingest_service(make_body(), session, store, backend)
+    original = session.exec(select(Embedding).where(Embedding.service_id == svc.id)).first()
+    assert original is not None
+    old_vector = bytes(original.vector)
+
+    svc.name = "Updated Leak Repair"
+    session.add(svc)
+    session.commit()
+    refresh_service_embedding(svc, session, store, backend)
+
+    updated = session.exec(select(Embedding).where(Embedding.service_id == svc.id)).first()
+    assert updated is not None
+    assert bytes(updated.vector) != old_vector
+    assert svc.id in store.service_ids
 
 
 def test_invalid_price_type_raises():

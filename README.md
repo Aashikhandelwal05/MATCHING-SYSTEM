@@ -121,7 +121,7 @@ Writes:
 python scripts/seed_db.py
 ```
 
-Safe to run multiple times — skips existing service codes.
+Safe to run multiple times — existing service codes are not duplicated; embeddings are refreshed from current listing text.
 
 ---
 
@@ -129,7 +129,7 @@ Safe to run multiple times — skips existing service codes.
 
 1. **Validate & Save** — Pydantic validates the request form; it is saved to `customer_requests`.
 2. **Hard Filter** — `filter_service.py` checks: `available`, city/remote, duration window, budget. Hidden services are excluded entirely.
-3. **Similarity** — The request text is embedded with `all-MiniLM-L6-v2`. Cosine similarity is computed against all service embeddings (dot product on L2-normalised vectors). Services below `MIN_SIMILARITY` (default 0.20) are dropped.
+3. **Similarity** — The request text is embedded with `all-MiniLM-L6-v2`. Service text is `{category} service: {name}. {description}`. Cosine similarity is computed against all service embeddings (dot product on L2-normalised vectors). Services below `MIN_SIMILARITY` (default 0.30) are dropped.
 4. **Weighted Score** — `ranking_service.py` combines similarity (60%), price (15%), location (10%), rating (10%), and duration fit (5%) into a 0–100 score. Pinned services sort first among eligible results.
 5. **Explain & Save** — `explanation_service.py` generates 2–3 reasons per result. All results are saved to `match_results`.
 
