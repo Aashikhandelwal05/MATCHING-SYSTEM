@@ -10,6 +10,18 @@ def generate_reasons(result: RankedResult, request_city: str, budget: float) -> 
     tc = result.filter_result.total_cost
     reasons: list[str] = []
 
+    if svc.item_type == "product":
+        reasons.append(f"Matches your request for {svc.category.lower()}")
+        if tc <= budget:
+            reasons.append("Price is within your budget")
+        if svc.city.strip().lower() == request_city.strip().lower():
+            reasons.append("In stock")
+        elif svc.remote_available:
+            reasons.append("Delivery available to your city")
+        else:
+            reasons.append("In stock")
+        return reasons[:3]
+
     # 1. Similarity reason
     reasons.append(
         f"Matches your request for {svc.category.lower()} "

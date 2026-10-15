@@ -2,181 +2,667 @@
   {
     "service_needed": "I need a plumber to repair burst water pipe",
     "city": "Jaipur",
-    "duration_hours": 2.0,
-    "budget": 3000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Plumbing"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Deep cleaning of my apartment including kitchen and bathroom",
-    "city": "Mumbai",
-    "duration_hours": 4.0,
-    "budget": 3000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Home Cleaning"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Fix electrical short circuit and faulty wiring at home",
-    "city": "Hyderabad",
-    "duration_hours": 3.0,
-    "budget": 4000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Electrical Repair"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Need a math and science tutor for board exam preparation",
-    "city": "Bengaluru",
-    "duration_hours": 2.0,
-    "budget": 5000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Home Tutoring"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Build a professional website for my business",
     "city": "Jaipur",
-    "duration_hours": 20.0,
-    "budget": 50000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Web Design"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Photography for wedding ceremony and reception",
-    "city": "Delhi",
-    "duration_hours": 8.0,
-    "budget": 30000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Photography"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Personal fitness trainer for weight loss and strength",
     "city": "Jaipur",
-    "duration_hours": 1.5,
-    "budget": 5000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Fitness Training"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Legal advice for property purchase document verification",
-    "city": "Pune",
-    "duration_hours": 2.0,
-    "budget": 10000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Legal Consultation"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Catering for birthday party with finger foods and snacks",
-    "city": "Hyderabad",
-    "duration_hours": 5.0,
-    "budget": 40000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Catering"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Car engine oil change and general vehicle service",
-    "city": "Delhi",
-    "duration_hours": 4.0,
-    "budget": 15000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Car Repair"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Drain blockage clearing and pipe descaling in kitchen",
     "city": "Jaipur",
-    "duration_hours": 2.0,
-    "budget": 2000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Plumbing"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Sofa and carpet shampooing and fabric cleaning",
-    "city": "Bengaluru",
-    "duration_hours": 3.0,
-    "budget": 2500.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Home Cleaning"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Inverter installation and battery backup for home",
-    "city": "Delhi",
-    "duration_hours": 3.0,
-    "budget": 5000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Electrical Repair"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "English speaking classes and communication coaching",
-    "city": "Pune",
-    "duration_hours": 2.0,
-    "budget": 3000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Home Tutoring"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "E-commerce website design and Shopify store setup",
     "city": "Jaipur",
-    "duration_hours": 20.0,
-    "budget": 50000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Web Design"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Corporate event photography and team headshots",
-    "city": "Hyderabad",
-    "duration_hours": 6.0,
-    "budget": 30000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Photography"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Yoga and flexibility training for stress relief",
     "city": "Jaipur",
-    "duration_hours": 1.0,
-    "budget": 5000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Fitness Training"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Legal consultation for startup registration and NDA drafting",
-    "city": "Delhi",
-    "duration_hours": 2.0,
-    "budget": 10000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Legal Consultation"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "North Indian buffet catering for wedding reception",
     "city": "Jaipur",
-    "duration_hours": 5.0,
-    "budget": 30000.0,
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Catering"
-    ]
+    ],
+    "item_type": "service"
   },
   {
     "service_needed": "Brake pad replacement and car AC repair service",
-    "city": "Delhi",
-    "duration_hours": 5.0,
-    "budget": 15000.0,
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
     "relevant_categories": [
       "Car Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Modular kitchen interior design for my 2BHK apartment",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Interior Design"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Cockroach and termite pest control treatment for flat",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Pest Control"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Wedding event planning and full coordination service",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Event Management"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Bridal makeup and hairstyling for wedding ceremony",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Salon & Beauty"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "iPhone cracked screen and battery replacement",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Mobile & Gadget Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Home shifting packers and movers service within city",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Packers & Movers"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Daily home cook for lunch and dinner for family",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Cooking & Chef Services"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Security guard for residential society night shift",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Security Services"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "UPSC and competitive exam coaching for civil services",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Tutoring & Coaching"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Washing machine not working, need repair at home",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Appliance Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Refrigerator gas refill and cooling problem fix",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Appliance Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Product Launch Event Management",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Event Management"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Mosquito fogging and pest control for garden area",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Pest Control"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Hair colouring and keratin straightening treatment",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Salon & Beauty"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Laptop overheating and slow performance repair",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Mobile & Gadget Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Bike & Scooter Transport",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Packers & Movers"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Stock market and trading mentorship course",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Tutoring & Coaching"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "CCTV camera installation and home security wiring",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Electrical Repair"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Continental chef for dinner party at home for 15 people",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Cooking & Chef Services"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "Office security guard for corporate premises during night",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "relevant_categories": [
+      "Security Services"
+    ],
+    "item_type": "service"
+  },
+  {
+    "service_needed": "laptop for software development",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Laptops"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "lightweight student laptop",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Laptops"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "Android smartphone with camera",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Smartphones"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "premium iPhone smartphone",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Smartphones"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "washing machine for home",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Home Appliances"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "refrigerator and kitchen appliance",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Home Appliances"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "comfortable office chair",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Furniture"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "sofa for living room",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Furniture"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "treadmill for exercise",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Fitness Equipment"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "dumbbells for home gym",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Fitness Equipment"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "mirrorless camera for travel photography",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "camera for video shooting",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "notebook and stationery for exams",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Books & Stationery"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "book for personal habits",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Books & Stationery"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "pressure cooker for kitchen",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Kitchenware"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "cookware set for new home",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Kitchenware"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "gaming laptop",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Laptops"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "affordable 5G phone",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Smartphones"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "study desk",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Furniture"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "DSLR camera kit",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "duration_hours": null
+  },
+  {
+    "service_needed": "camera for a wedding shoot",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Cameras",
+      "Photography"
+    ]
+  },
+  {
+    "service_needed": "fitness equipment and trainer",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Fitness Equipment",
+      "Fitness Training"
+    ]
+  },
+  {
+    "service_needed": "kitchen cookware and chef",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Kitchenware",
+      "Cooking & Chef Services"
+    ]
+  },
+  {
+    "service_needed": "laptop for website design",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Laptops",
+      "Web Design"
+    ]
+  },
+  {
+    "service_needed": "home furniture and interior design",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Furniture",
+      "Interior Design"
+    ]
+  },
+  {
+    "service_needed": "smartphone repair or replacement",
+    "city": "Jaipur",
+    "duration_hours": null,
+    "budget": 250000.0,
+    "item_type": "any",
+    "relevant_categories": [
+      "Smartphones",
+      "Mobile & Gadget Repair"
     ]
   }
 ]

@@ -81,6 +81,13 @@ def bulk_upload(request: Request, file: UploadFile = File(...), session: Session
                     row[float_field] = float(row[float_field])
                 except (ValueError, TypeError):
                     pass  # let pydantic catch this
+        if "stock" in row and row["stock"] != "":
+            try:
+                row["stock"] = int(row["stock"])
+            except (ValueError, TypeError):
+                pass
+        elif "stock" in row:
+            row["stock"] = None
 
         try:
             body = ServiceCreate.model_validate(row)

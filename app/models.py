@@ -34,10 +34,12 @@ class Service(SQLModel, table=True):
     provider_name: str
     city: str
     remote_available: bool = Field(default=False)
+    item_type: str = Field(default="service")  # service | product
+    stock: Optional[int] = Field(default=None)
     price_type: str  # "hourly" | "fixed"
     price: float
-    min_duration_hours: float
-    max_duration_hours: float
+    min_duration_hours: Optional[float] = Field(default=None)
+    max_duration_hours: Optional[float] = Field(default=None)
     available: bool = Field(default=True)
     available_days: str = Field(default="Mon-Fri")
     rating: float = Field(default=0.0)
@@ -55,7 +57,7 @@ class CustomerRequest(SQLModel, table=True):
     customer_ref: Optional[str] = Field(default=None)
     service_needed: str = Field(sa_column=Column(Text, nullable=False))
     city: str
-    duration_hours: float
+    duration_hours: Optional[float] = Field(default=None)
     budget: float
     timeline: Optional[str] = Field(default=None)
     notes: Optional[str] = Field(default=None, sa_column=Column(Text))

@@ -101,6 +101,51 @@ python eval/evaluate.py --backend dummy
 
 ---
 
+## Demo
+
+Run the demo script against a running API server. The script reads `API_KEY` from the environment or from the project's `.env` file automatically.
+
+```bash
+# Default — runs sample request 1
+python scripts/demo.py
+
+# Run a specific sample request (1-based index)
+python scripts/demo.py --sample 3
+
+# Run all 25 sample requests one after another
+python scripts/demo.py --all
+
+# Run a custom one-off request (service-needed, city, budget are required)
+python scripts/demo.py --service-needed "plumber for water leak" --city Jaipur --budget 3000
+
+# Custom request with optional duration and row limit
+python scripts/demo.py --service-needed "yoga trainer" --city Mumbai --budget 2000 --duration 1.5 --limit 5
+
+# Include ineligible results (out-of-city, over-budget, etc.)
+python scripts/demo.py --sample 2 --include-ineligible --limit 10
+
+# Point at a different server
+python scripts/demo.py --base-url http://localhost:9000 --sample 1
+```
+
+### Example output
+
+```
+Sample request 1/25
+Request: I need a plumber to fix a water leak in my kitchen | Jaipur | 2.0 hrs | budget 2000.0
+Results: 2 eligible services
+--------------------------------------------------------------------------------------------------------------------------------------------------
+Rank  Score Name                         Category             City               Cost Why
+--------------------------------------------------------------------------------------------------------------------------------------------------
+1     61.63 Pipeline Leak Detection & R... Plumbing             Jaipur              856 Matches your request for plumbing (similarity 0.45)
+2     51.76 Water Tank Cleaning & Maint... Plumbing             Jaipur              826 Matches your request for plumbing (similarity 0.32)
+--------------------------------------------------------------------------------------------------------------------------------------------------
+```
+
+> **Columns:** `Rank` — position in the ranked list | `Score` — weighted 0–100 score | `Name` — service name (truncated at 28 chars) | `Category` | `City` | `Cost` — total cost for requested duration | `Why` — first match reason (truncated at 60 chars).
+
+---
+
 ## Generating Dummy Data
 
 ```bash
@@ -108,10 +153,10 @@ python scripts/generate_dummy_data.py
 ```
 
 Writes:
-- `data/services.csv` — 60 services (10 categories × 6 services)
+- `data/services.csv` — 320 listings (240 services across 20 categories × 12 services, plus 80 products across 8 categories × 10 products)
 - `data/services.json` — same data as JSON
-- `data/sample_requests.json` — 10 sample client forms
-- `data/golden_queries.json` — 20 evaluation queries
+- `data/sample_requests.json` — 25 sample client forms
+- `data/golden_queries.json` — 40 evaluation queries
 
 ---
 
@@ -131,7 +176,7 @@ Safe to run multiple times — existing service codes are not duplicated; embedd
 2. **Hard Filter** — `filter_service.py` checks: `available`, city/remote, duration window, budget. Hidden services are excluded entirely.
 3. **Similarity** — The request text is embedded with `all-MiniLM-L6-v2`. Service text is `{category} service: {name}. {description}`. Cosine similarity is computed against all service embeddings (dot product on L2-normalised vectors). Services below `MIN_SIMILARITY` (default 0.30) are dropped.
 4. **Weighted Score** — `ranking_service.py` combines similarity (60%), price (15%), location (10%), rating (10%), and duration fit (5%) into a 0–100 score. Pinned services sort first among eligible results.
-5. **Explain & Save** — `explanation_service.py` generates 2–3 reasons per result. All results are saved to `match_results`.
+5. **Explain & Save** — `explanation_service.py` generates match reasons. Only returned results are saved to `match_results`.
 
 ---
 
@@ -189,7 +234,8 @@ curl -X POST http://localhost:8000/api/v1/match \
     "service_needed": "I need a plumber to fix a water leak",
     "city": "Jaipur",
     "duration_hours": 2,
-    "budget": 3000
+    "budget": 3000,
+    "limit": 10
   }'
 ```
 
@@ -219,5 +265,7 @@ curl -X POST http://localhost:8000/api/v1/feedback \
 - **`timeline` field**: Stored in `customer_requests` but not used in scoring — per spec.
 - **No fine-tuning**: The pretrained model is used as-is with no training or fine-tuning.
 - **SQLite for dev**: The `DATABASE_URL` in `.env` determines the DB. Change it to a Postgres URL with no other code changes.
+- **Data reset after this schema update**: There are no migrations. Delete the development SQLite file (normally `matching_system.db`) and run `python scripts/seed_db.py` again. The seed contains 320 listings: 240 services and 80 products.
+- **Products**: Product records use `item_type: "product"`, fixed prices, nullable duration fields, and `stock`. For match requests, `duration_hours` is optional and `item_type` accepts `service`, `product`, or `any` (the default). `limit` defaults to 10 and accepts 1–50; `count` reports all eligible items and `returned` reports the list size. For products, `remote_available` means delivery is available.
 - **Pin override**: A pin only reorders eligible services; it never bypasses hard constraints. A hidden service is excluded from all outputs, including `include_ineligible=true`.
 - **Low similarity**: Services dropped for low similarity are never shown, even with `include_ineligible=true`. If all are dropped, `count=0` is returned with a descriptive message.

@@ -15,6 +15,7 @@ from app.security import require_api_key
 from app.services.explanation_service import generate_reasons
 from app.services.filter_service import FilterResult, apply_filters
 from app.services.matching_service import compute_similarities
+from app.services.no_result_service import main_blocker, zero_result_message
 from app.services.ranking_service import rank_results
 
 logger = logging.getLogger(__name__)
@@ -48,29 +49,32 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
     # ── Step 2: hard constraint filter ─────────────────────────────────────
     all_services: list[Service] = session.exec(select(Service)).all()
     eligible_frs, ineligible_frs = apply_filters(
-        all_services, body.city, body.duration_hours, body.budget, hidden_ids
+        all_services, body.city, body.duration_hours, body.budget, hidden_ids, body.item_type
     )
 
     # ── Step 3: similarity search & min-similarity threshold ───────────────
     store = request.app.state.vector_store
     backend = request.app.state.embedding_backend
 
-    _query_vec, kept_frs, similarities = compute_similarities(
-        eligible_frs, store, backend, body.service_needed, body.notes, settings.min_similarity
+    _query_vec, kept_frs, similarities, query_categories, _, _ = compute_similarities(
+        eligible_frs, store, backend, body.service_needed, body.notes, settings.min_similarity,
+        getattr(request.app.state, "category_index", None), body.item_type,
+        settings.outside_category_min_similarity,
+        settings.in_category_min_similarity,
     )
 
     # ── Step 4: weighted ranking with pin overrides ─────────────────────────
     ranked = rank_results(kept_frs, similarities, body.city, body.duration_hours, body.budget, pinned_ids)
-
-    # Apply limit
-    if body.limit is not None:
-        ranked = ranked[:body.limit]
+    eligible_count = len(ranked)
+    ranked = ranked[:body.limit]
 
     # ── Step 5: generate reasons + build response ───────────────────────────
     result_items: list[MatchResultItem] = []
 
     for rr in ranked:
         reasons = generate_reasons(rr, body.city, body.budget)
+        if (rr.filter_result.service.item_type, rr.filter_result.service.category) in query_categories:
+            reasons = [f"Matches the {rr.filter_result.service.category} category", *reasons[:2]]
         mr = MatchResult(
             request_id=cr.id,
             service_id=rr.filter_result.service.id,
@@ -93,6 +97,7 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
                 code=svc.code,
                 name=svc.name,
                 category=svc.category,
+                item_type=svc.item_type,
                 provider_name=svc.provider_name,
                 city=svc.city,
                 total_cost=rr.filter_result.total_cost,
@@ -105,9 +110,9 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
         )
 
     # ── Optional: append ineligible services ───────────────────────────────
-    if body.include_ineligible:
+    if body.include_ineligible and eligible_count > 0:
         next_rank = len(result_items) + 1
-        for ifr in ineligible_frs:
+        for ifr in ineligible_frs[: max(0, body.limit - len(result_items))]:
             mr = MatchResult(
                 request_id=cr.id,
                 service_id=ifr.service.id,
@@ -130,6 +135,7 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
                     code=svc.code,
                     name=svc.name,
                     category=svc.category,
+                    item_type=svc.item_type,
                     provider_name=svc.provider_name,
                     city=svc.city,
                     total_cost=ifr.total_cost,
@@ -145,14 +151,15 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
     session.commit()
 
     # ── Determine message ──────────────────────────────────────────────────
-    eligible_count = len(ranked)
     if eligible_count == 0:
-        if not kept_frs and eligible_frs:
-            message = "No services are similar enough to the request"
-        elif not eligible_frs:
-            message = "No services match the budget and city"
-        else:
-            message = "No eligible services found"
+        similarity_by_id = {service_id: similarity for service_id, similarity in store.similarity(_query_vec)}
+        category, diagnosed_type, blocker = main_blocker(
+            all_services, similarity_by_id, body.city, body.duration_hours,
+            body.budget, hidden_ids, body.item_type,
+        )
+        message = zero_result_message(
+            category, diagnosed_type, body.city, body.budget, body.duration_hours, blocker,
+        )
     else:
         message = "ok"
 
@@ -167,6 +174,7 @@ def match(body: MatchRequest, request: Request, session: Session = Depends(get_s
     return MatchResponse(
         request_id=cr.id,
         count=eligible_count,
+        returned=len(result_items),
         message=message,
         results=result_items,
     )

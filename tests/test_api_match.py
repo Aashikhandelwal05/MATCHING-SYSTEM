@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import pytest
 from tests.conftest import API_HEADERS
+from app.services.category_service import CategoryIndex
 
 
 SERVICE_BODY = {
@@ -44,7 +45,19 @@ def test_match_happy_path(client):
     data = resp.json()
     assert "request_id" in data
     assert data["count"] >= 0
+    assert data["returned"] == len(data["results"])
     assert isinstance(data["results"], list)
+
+
+def test_match_results_in_query_category_have_category_reason(client):
+    seed_service(client)
+    backend = client.app.state.embedding_backend
+    query = "I need a plumber to fix a water leak"
+    client.app.state.category_index = CategoryIndex({
+        ("service", "Plumbing"): backend.embed([query])[0],
+    })
+    data = client.post("/api/v1/match", json=MATCH_BODY, headers=API_HEADERS).json()
+    assert "Matches the Plumbing category" in data["results"][0]["reasons"]
 
 
 def test_match_result_structure(client):
@@ -85,6 +98,26 @@ def test_match_with_limit(client):
     resp = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 1}, headers=API_HEADERS)
     data = resp.json()
     assert len(data["results"]) <= 1
+    assert data["returned"] == len(data["results"])
+
+
+def test_match_defaults_to_top_ten_and_count_keeps_total(client):
+    for i in range(12):
+        client.post("/api/v1/records", json={**SERVICE_BODY, "code": f"SVC-TEN{i:02d}"}, headers=API_HEADERS)
+    data = client.post("/api/v1/match", json=MATCH_BODY, headers=API_HEADERS).json()
+    assert data["count"] >= 12
+    assert data["returned"] == 10
+    assert len(data["results"]) == 10
+
+
+def test_match_custom_limit_and_fewer_eligible(client):
+    for i in range(3):
+        client.post("/api/v1/records", json={**SERVICE_BODY, "code": f"SVC-CUSTOM{i:02d}"}, headers=API_HEADERS)
+    data = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 2}, headers=API_HEADERS).json()
+    assert data["returned"] == 2
+    fewer = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 10}, headers=API_HEADERS).json()
+    assert fewer["count"] == 3
+    assert fewer["returned"] == 3
 
 
 def test_match_include_ineligible(client):
@@ -129,7 +162,7 @@ def test_match_negative_budget_422(client):
 def test_match_limit_out_of_range_422(client):
     resp = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 0}, headers=API_HEADERS)
     assert resp.status_code == 422
-    resp2 = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 501}, headers=API_HEADERS)
+    resp2 = client.post("/api/v1/match", json={**MATCH_BODY, "limit": 51}, headers=API_HEADERS)
     assert resp2.status_code == 422
 
 

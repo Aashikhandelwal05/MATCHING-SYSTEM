@@ -1,0 +1,31 @@
+[
+  {
+    "service_needed": "Electrical repair",
+    "city": "Surat",
+    "duration_hours": 2,
+    "budget": 5000,
+    "item_type": "service",
+    "relevant_categories": [
+      "Electrical Repair"
+    ]
+  },
+  {
+    "service_needed": "Laptop for coding",
+    "city": "Kolkata",
+    "budget": 60000,
+    "item_type": "product",
+    "relevant_categories": [
+      "Laptops"
+    ]
+  },
+  {
+    "service_needed": "Photography service",
+    "city": "Chennai",
+    "duration_hours": 4,
+    "budget": 30000,
+    "item_type": "service",
+    "relevant_categories": [
+      "Photography"
+    ]
+  }
+]

@@ -138,3 +138,4 @@ def test_create_service_added_to_vector_store(client):
     # Health should show the service
     resp = client.get("/health")
     assert resp.json()["services_loaded"] >= 1
+    assert resp.json()["embedding_model"] == "all-MiniLM-L6-v2"

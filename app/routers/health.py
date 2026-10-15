@@ -4,6 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Request
 
 from app.schemas import HealthResponse
+from app.config import settings
 
 router = APIRouter(tags=["health"])
 
@@ -18,4 +19,5 @@ def health(request: Request) -> HealthResponse:
         status="ok",
         services_loaded=len(store.service_ids),
         embedding_backend=type(backend).__name__,
+        embedding_model=settings.embedding_model,
     )

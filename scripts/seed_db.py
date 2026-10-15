@@ -46,7 +46,11 @@ def main() -> None:
             for bool_field in ("remote_available", "available"):
                 row[bool_field] = row[bool_field].strip().lower() in ("true", "1", "yes")
             for float_field in ("price", "min_duration_hours", "max_duration_hours", "rating"):
-                row[float_field] = float(row[float_field])
+                row[float_field] = float(row[float_field]) if row.get(float_field, "") != "" else None
+            if row.get("stock", "") != "":
+                row["stock"] = int(row["stock"])
+            else:
+                row["stock"] = None
 
             existing = session.exec(select(Service).where(Service.code == row["code"])).first()
             if existing:

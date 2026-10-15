@@ -17,10 +17,12 @@ class ServiceCreate(BaseModel):
     provider_name: str = Field(..., max_length=150)
     city: str = Field(..., max_length=80)
     remote_available: bool = False
+    item_type: str = "service"
+    stock: Optional[int] = None
     price_type: str
     price: float = Field(..., gt=0)
-    min_duration_hours: float = Field(..., gt=0)
-    max_duration_hours: float = Field(..., gt=0)
+    min_duration_hours: Optional[float] = Field(None, gt=0)
+    max_duration_hours: Optional[float] = Field(None, gt=0)
     available: bool = True
     available_days: str = "Mon-Fri"
     rating: float = Field(0.0, ge=0.0, le=5.0)
@@ -29,6 +31,13 @@ class ServiceCreate(BaseModel):
     @classmethod
     def strip_text_fields(cls, v: object) -> object:
         return v.strip() if isinstance(v, str) else v
+
+    @field_validator("item_type")
+    @classmethod
+    def validate_item_type(cls, v: str) -> str:
+        if v not in ("service", "product"):
+            raise ValueError("item_type must be 'service' or 'product'")
+        return v
 
     @field_validator("price_type")
     @classmethod
@@ -45,7 +54,17 @@ class ServiceCreate(BaseModel):
         return v
 
     @model_validator(mode="after")
-    def validate_duration_range(self) -> "ServiceCreate":
+    def validate_listing_rules(self) -> "ServiceCreate":
+        if self.item_type == "product":
+            if self.price_type != "fixed":
+                raise ValueError("products must use price_type 'fixed'")
+            if self.stock is None or self.stock < 0:
+                raise ValueError("products require stock greater than or equal to 0")
+            if self.min_duration_hours is not None or self.max_duration_hours is not None:
+                raise ValueError("products must not have duration hours")
+            return self
+        if self.min_duration_hours is None or self.max_duration_hours is None:
+            raise ValueError("services require min_duration_hours and max_duration_hours")
         if self.max_duration_hours < self.min_duration_hours:
             raise ValueError("max_duration_hours must be greater than or equal to min_duration_hours")
         return self
@@ -60,10 +79,12 @@ class ServiceRead(BaseModel):
     provider_name: str
     city: str
     remote_available: bool
+    item_type: str
+    stock: Optional[int]
     price_type: str
     price: float
-    min_duration_hours: float
-    max_duration_hours: float
+    min_duration_hours: Optional[float]
+    max_duration_hours: Optional[float]
     available: bool
     available_days: str
     rating: float
@@ -93,18 +114,26 @@ class BulkUploadResponse(BaseModel):
 class MatchRequest(BaseModel):
     service_needed: str = Field(..., min_length=1, max_length=500)
     city: str = Field(..., min_length=1, max_length=80)
-    duration_hours: float = Field(..., gt=0)
+    duration_hours: Optional[float] = Field(None, gt=0)
     budget: float = Field(..., gt=0)
+    item_type: str = "any"
     customer_ref: Optional[str] = Field(None, max_length=100)
     timeline: Optional[str] = None
     notes: Optional[str] = Field(None, max_length=1000)
-    limit: Optional[int] = Field(None, ge=1, le=500)
+    limit: int = Field(10, ge=1, le=50)
     include_ineligible: bool = False
 
     @field_validator("service_needed", "city", "customer_ref", "timeline", "notes", mode="before")
     @classmethod
     def strip_text_fields(cls, v: object) -> object:
         return v.strip() if isinstance(v, str) else v
+
+    @field_validator("item_type")
+    @classmethod
+    def validate_request_item_type(cls, v: str) -> str:
+        if v not in ("service", "product", "any"):
+            raise ValueError("item_type must be 'service', 'product', or 'any'")
+        return v
 
 
 class MatchResultItem(BaseModel):
@@ -114,6 +143,7 @@ class MatchResultItem(BaseModel):
     code: str
     name: str
     category: str
+    item_type: str
     provider_name: str
     city: str
     total_cost: float
@@ -127,6 +157,7 @@ class MatchResultItem(BaseModel):
 class MatchResponse(BaseModel):
     request_id: int
     count: int
+    returned: int
     message: str
     results: list[MatchResultItem]
 
@@ -197,3 +228,4 @@ class HealthResponse(BaseModel):
     status: str
     services_loaded: int
     embedding_backend: str
+    embedding_model: str

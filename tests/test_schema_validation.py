@@ -56,7 +56,7 @@ def test_service_create_rejects_invalid_values(field, value, message):
 def test_match_request_accepts_valid_values_and_strips_text():
     request = MatchRequest(
         service_needed="  repair plumbing  ", city=" Jaipur ", duration_hours=1, budget=1000,
-        customer_ref=" customer-1 ", notes=" note ", limit=500,
+        customer_ref=" customer-1 ", notes=" note ", limit=50,
     )
     assert request.service_needed == "repair plumbing"
     assert request.city == "Jaipur"
@@ -72,7 +72,7 @@ def test_match_request_accepts_valid_values_and_strips_text():
         ("customer_ref", "x" * 101, "at most 100"),
         ("notes", "x" * 1001, "at most 1000"),
         ("limit", 0, "greater than or equal to 1"),
-        ("limit", 501, "less than or equal to 500"),
+        ("limit", 51, "less than or equal to 50"),
     ],
 )
 def test_match_request_rejects_invalid_values(field, value, message):

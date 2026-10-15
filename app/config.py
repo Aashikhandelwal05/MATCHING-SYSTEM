@@ -20,6 +20,8 @@ class Settings(BaseSettings):
 
     # Similarity threshold
     min_similarity: float = 0.30
+    outside_category_min_similarity: float = 0.55
+    in_category_min_similarity: float = 0.30
 
     # Ranking weights (must sum to 1.0)
     w_similarity: float = 0.60

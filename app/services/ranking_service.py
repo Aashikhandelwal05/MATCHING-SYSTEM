@@ -66,7 +66,7 @@ def rank_results(
     filter_results: list[FilterResult],
     similarities: list[float],
     request_city: str,
-    duration_hours: float,
+    duration_hours: float | None,
     budget: float,
     pinned_service_ids: set[int],
 ) -> list[RankedResult]:
@@ -80,7 +80,7 @@ def rank_results(
         ps = _price_score(tc, budget)
         ls = _location_score(svc.city, request_city, svc.remote_available)
         rs = _rating_score(svc.rating)
-        df = _duration_fit(duration_hours, svc.min_duration_hours, svc.max_duration_hours)
+        df = 1.0 if (svc.item_type == "product" or duration_hours is None) else _duration_fit(duration_hours, svc.min_duration_hours, svc.max_duration_hours)
 
         weighted = (
             settings.w_similarity * sim

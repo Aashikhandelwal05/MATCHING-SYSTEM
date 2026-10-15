@@ -32,28 +32,28 @@
   },
   {
     "service_needed": "need some help at home",
-    "city": "Jaipur",
+    "city": "Pune",
     "duration_hours": 2.0,
     "budget": 1500.0,
     "customer_ref": "CUST-005"
   },
   {
     "service_needed": "Professional wedding photography for reception and ceremony",
-    "city": "Delhi",
+    "city": "Jaipur",
     "duration_hours": 8.0,
     "budget": 100.0,
     "customer_ref": "CUST-006"
   },
   {
     "service_needed": "Looking for a fitness trainer for weight loss and strength training",
-    "city": "Kolkata",
+    "city": "Delhi",
     "duration_hours": 1.5,
     "budget": 3000.0,
     "customer_ref": "CUST-007"
   },
   {
     "service_needed": "Need a legal consultant for startup company registration and shareholder agreement",
-    "city": "Pune",
+    "city": "Mumbai",
     "duration_hours": 3.0,
     "budget": 10000.0,
     "customer_ref": "CUST-008",
@@ -61,16 +61,231 @@
   },
   {
     "service_needed": "Catering service for 50 person corporate lunch event",
-    "city": "Hyderabad",
+    "city": "Bengaluru",
     "duration_hours": 5.0,
     "budget": 30000.0,
     "customer_ref": "CUST-009"
   },
   {
     "service_needed": "Car servicing and brake pad replacement for Maruti Swift",
-    "city": "Jaipur",
+    "city": "Pune",
     "duration_hours": 6.0,
     "budget": 15000.0,
     "customer_ref": "CUST-010"
+  },
+  {
+    "service_needed": "Interior designer needed for modular kitchen in 3BHK",
+    "city": "Jaipur",
+    "duration_hours": 10.0,
+    "budget": 80000.0,
+    "customer_ref": "CUST-011"
+  },
+  {
+    "service_needed": "Pest control for cockroaches and bed bugs in my apartment",
+    "city": "Delhi",
+    "duration_hours": 3.0,
+    "budget": 4000.0,
+    "customer_ref": "CUST-012"
+  },
+  {
+    "service_needed": "Event planning for a 100 person wedding ceremony",
+    "city": "Mumbai",
+    "duration_hours": 12.0,
+    "budget": 150000.0,
+    "customer_ref": "CUST-013"
+  },
+  {
+    "service_needed": "Bridal makeup and hairstyling for wedding day",
+    "city": "Bengaluru",
+    "duration_hours": 3.0,
+    "budget": 5000.0,
+    "customer_ref": "CUST-014"
+  },
+  {
+    "service_needed": "iPhone screen replacement and battery swap",
+    "city": "Pune",
+    "duration_hours": 1.5,
+    "budget": 3500.0,
+    "customer_ref": "CUST-015"
+  },
+  {
+    "service_needed": "Packers and movers for intercity home shifting to Bengaluru",
+    "city": "Jaipur",
+    "duration_hours": 8.0,
+    "budget": 30000.0,
+    "customer_ref": "CUST-016"
+  },
+  {
+    "service_needed": "Daily home cook needed for lunch and dinner for family of 4",
+    "city": "Delhi",
+    "duration_hours": 3.0,
+    "budget": 8000.0,
+    "customer_ref": "CUST-017"
+  },
+  {
+    "service_needed": "Security guard for residential gated community night shift",
+    "city": "Mumbai",
+    "duration_hours": 12.0,
+    "budget": 6000.0,
+    "customer_ref": "CUST-018"
+  },
+  {
+    "service_needed": "UPSC coaching and guidance for prelims preparation",
+    "city": "Bengaluru",
+    "duration_hours": 2.0,
+    "budget": 15000.0,
+    "customer_ref": "CUST-019"
+  },
+  {
+    "service_needed": "Washing machine not draining water, need repair",
+    "city": "Pune",
+    "duration_hours": 2.0,
+    "budget": 2000.0,
+    "customer_ref": "CUST-020"
+  },
+  {
+    "service_needed": "Looking for yoga trainer for morning sessions",
+    "city": "Jaipur",
+    "duration_hours": 1.0,
+    "budget": 4000.0,
+    "customer_ref": "CUST-021"
+  },
+  {
+    "service_needed": "Need a chef for a dinner party of 20 guests with continental menu",
+    "city": "Delhi",
+    "duration_hours": 4.0,
+    "budget": 10000.0,
+    "customer_ref": "CUST-022"
+  },
+  {
+    "service_needed": "Water tank cleaning for overhead tank in apartment",
+    "city": "Mumbai",
+    "duration_hours": 2.0,
+    "budget": 2500.0,
+    "customer_ref": "CUST-023"
+  },
+  {
+    "service_needed": "CCTV installation for home security with remote viewing",
+    "city": "Bengaluru",
+    "duration_hours": 4.0,
+    "budget": 8000.0,
+    "customer_ref": "CUST-024"
+  },
+  {
+    "service_needed": "Full-stack website for my small e-commerce business",
+    "city": "Pune",
+    "duration_hours": 30.0,
+    "budget": 40000.0,
+    "customer_ref": "CUST-025"
+  },
+  {
+    "service_needed": "laptop for work and coding",
+    "city": "Jaipur",
+    "budget": 90000,
+    "item_type": "product",
+    "customer_ref": "CUST-026"
+  },
+  {
+    "service_needed": "5G smartphone with great camera",
+    "city": "Delhi",
+    "budget": 60000,
+    "item_type": "product",
+    "customer_ref": "CUST-027"
+  },
+  {
+    "service_needed": "front load washing machine",
+    "city": "Mumbai",
+    "budget": 45000,
+    "item_type": "product",
+    "customer_ref": "CUST-028"
+  },
+  {
+    "service_needed": "ergonomic office chair",
+    "city": "Bengaluru",
+    "budget": 20000,
+    "item_type": "product",
+    "customer_ref": "CUST-029"
+  },
+  {
+    "service_needed": "treadmill for home workout",
+    "city": "Pune",
+    "budget": 35000,
+    "item_type": "product",
+    "customer_ref": "CUST-030"
+  },
+  {
+    "service_needed": "mirrorless camera for travel",
+    "city": "Jaipur",
+    "budget": 120000,
+    "item_type": "product",
+    "customer_ref": "CUST-031"
+  },
+  {
+    "service_needed": "exam notebook and pens",
+    "city": "Delhi",
+    "budget": 1500,
+    "item_type": "product",
+    "customer_ref": "CUST-032"
+  },
+  {
+    "service_needed": "pressure cooker and cookware",
+    "city": "Mumbai",
+    "budget": 6000,
+    "item_type": "product",
+    "customer_ref": "CUST-033"
+  },
+  {
+    "service_needed": "compact laptop for students",
+    "city": "Bengaluru",
+    "budget": 70000,
+    "item_type": "product",
+    "customer_ref": "CUST-034"
+  },
+  {
+    "service_needed": "budget Android phone",
+    "city": "Pune",
+    "budget": 25000,
+    "item_type": "product",
+    "customer_ref": "CUST-035"
+  },
+  {
+    "service_needed": "camera for a wedding shoot",
+    "city": "Jaipur",
+    "duration_hours": 8,
+    "budget": 100000,
+    "item_type": "any"
+  },
+  {
+    "service_needed": "fitness equipment and personal training",
+    "city": "Delhi",
+    "duration_hours": 1,
+    "budget": 30000,
+    "item_type": "any"
+  },
+  {
+    "service_needed": "kitchen setup and a chef",
+    "city": "Mumbai",
+    "duration_hours": 3,
+    "budget": 12000,
+    "item_type": "any"
+  },
+  {
+    "service_needed": "website laptop for my business",
+    "city": "Bengaluru",
+    "duration_hours": 10,
+    "budget": 90000,
+    "item_type": "any"
+  },
+  {
+    "service_needed": "buy a smartphone",
+    "city": "Pune",
+    "budget": 50000,
+    "item_type": "product"
+  },
+  {
+    "service_needed": "need home cleaning",
+    "city": "Jaipur",
+    "budget": 4000,
+    "item_type": "service"
   }
 ]

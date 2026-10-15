@@ -28,6 +28,7 @@ from app.services.ingestion_service import _service_text
 from app.services.matching_service import compute_similarities
 from app.services.ranking_service import rank_results
 from app.services.vector_store import VectorStore
+from app.services.category_service import CategoryIndex
 
 GOLDEN_FILE = Path(__file__).parent.parent / "data" / "golden_queries.json"
 K = 5
@@ -38,6 +39,7 @@ async def run_query(
     session: Session,
     store: VectorStore,
     backend,
+    category_index: CategoryIndex,
 ) -> list[dict]:
     """Run one query through the pipeline, return top-K results."""
     overrides_db = session.exec(select(Override)).all()
@@ -48,21 +50,26 @@ async def run_query(
     eligible_frs, _ = apply_filters(
         all_services,
         query["city"],
-        query["duration_hours"],
+        query.get("duration_hours"),
         query["budget"],
         hidden_ids,
+        query.get("item_type", "any"),
     )
 
-    _, kept_frs, similarities = compute_similarities(
+    _, kept_frs, similarities, _, _, _ = compute_similarities(
         eligible_frs,
         store,
         backend,
         query["service_needed"],
         query.get("notes"),
         settings.min_similarity,
+        category_index,
+        query.get("item_type", "any"),
+        settings.outside_category_min_similarity,
+        settings.in_category_min_similarity,
     )
 
-    ranked = rank_results(kept_frs, similarities, query["city"], query["duration_hours"], query["budget"], pinned_ids)
+    ranked = rank_results(kept_frs, similarities, query["city"], query.get("duration_hours"), query["budget"], pinned_ids)
     top_k = ranked[:K]
     return [
         {
@@ -96,6 +103,7 @@ async def main(backend_name: str) -> None:
         ]
         vectors = backend.embed(service_texts)
         store.load(service_ids, list(vectors))
+        category_index = CategoryIndex.build(services, backend)
 
     golden = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
     print(f"\nEvaluating {len(golden)} queries with backend={backend_name}\n")
@@ -103,11 +111,13 @@ async def main(backend_name: str) -> None:
     print("-" * 100)
 
     precisions = []
+    service_precisions = []
+    product_precisions = []
     zero_result_count = 0
 
     with Session(engine) as session:
         for i, query in enumerate(golden, 1):
-            results = await run_query(query, session, store, backend)
+            results = await run_query(query, session, store, backend, category_index)
             relevant_cats = set(query["relevant_categories"])
 
             if not results:
@@ -118,6 +128,10 @@ async def main(backend_name: str) -> None:
                 hits = sum(1 for r in results if r["category"] in relevant_cats)
                 prec = hits / len(results)
                 precisions.append(prec)
+                if query.get("item_type", "service") == "product":
+                    product_precisions.append(prec)
+                elif query.get("item_type", "service") == "service":
+                    service_precisions.append(prec)
                 prec_str = f"{prec:.2f}"
 
             query_text = query["service_needed"][:53]
@@ -128,6 +142,10 @@ async def main(backend_name: str) -> None:
     if precisions:
         avg = sum(precisions) / len(precisions)
         print(f"\nAverage Precision@{K}: {avg:.4f}  ({len(precisions)} queries evaluated)")
+        service_avg = sum(service_precisions) / len(service_precisions) if service_precisions else 0.0
+        product_avg = sum(product_precisions) / len(product_precisions) if product_precisions else 0.0
+        print(f"Service-query average Precision@{K}: {service_avg:.4f}  ({len(service_precisions)} queries)")
+        print(f"Product-query average Precision@{K}: {product_avg:.4f}  ({len(product_precisions)} queries)")
     else:
         print(f"\nNo queries returned results.")
     if zero_result_count:

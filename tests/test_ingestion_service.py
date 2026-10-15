@@ -5,6 +5,7 @@ import pytest
 from sqlmodel import Session, SQLModel, create_engine, StaticPool, select
 
 from app.models import Service, Embedding
+from app.config import Settings
 from app.schemas import ServiceCreate
 from app.services.embedding import DummyBackend
 from app.services.ingestion_service import (
@@ -48,6 +49,7 @@ def test_ingest_creates_service_and_embedding(fresh_env):
     emb = session.exec(select(Embedding).where(Embedding.service_id == svc.id)).first()
     assert emb is not None
     assert len(emb.vector) > 0
+    assert emb.model_version == backend.model_version
 
 
 def test_ingest_adds_to_vector_store(fresh_env):
@@ -107,3 +109,10 @@ def test_invalid_price_type_raises():
             price_type="weekly",  # invalid
             price=100.0, min_duration_hours=1.0, max_duration_hours=5.0,
         )
+
+
+def test_embedding_model_can_be_configured_by_environment(monkeypatch):
+    monkeypatch.setenv("API_KEY", "test-key")
+    monkeypatch.setenv("EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5")
+    settings = Settings(_env_file=None)
+    assert settings.embedding_model == "BAAI/bge-small-en-v1.5"

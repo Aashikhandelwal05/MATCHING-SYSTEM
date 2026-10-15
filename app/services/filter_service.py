@@ -24,14 +24,14 @@ class FilterResult:
     total_cost: float = 0.0
 
 
-def compute_total_cost(service: Service, duration_hours: float) -> float:
+def compute_total_cost(service: Service, duration_hours: float | None) -> float:
     """Total cost in INR."""
-    if service.price_type == "hourly":
+    if service.price_type == "hourly" and duration_hours is not None:
         return service.price * duration_hours
     return service.price  # fixed
 
 
-def check_service(service: Service, city: str, duration_hours: float, budget: float) -> FilterResult:
+def check_service(service: Service, city: str, duration_hours: float | None, budget: float) -> FilterResult:
     """Run all hard constraints and return a FilterResult."""
     violations: list[str] = []
     total_cost = compute_total_cost(service, duration_hours)
@@ -43,11 +43,15 @@ def check_service(service: Service, city: str, duration_hours: float, budget: fl
     if service.city.strip().lower() != city.strip().lower() and not service.remote_available:
         violations.append("city mismatch")
 
-    # Duration window
-    if duration_hours < service.min_duration_hours:
-        violations.append("duration not supported")
-    elif duration_hours > service.max_duration_hours:
-        violations.append("duration not supported")
+    if service.item_type == "product" and (service.stock is None or service.stock <= 0):
+        violations.append("out of stock")
+
+    # Products and duration-less requests have no duration constraint.
+    if service.item_type == "service" and duration_hours is not None:
+        if service.min_duration_hours is None or service.max_duration_hours is None:
+            violations.append("duration not supported")
+        elif duration_hours < service.min_duration_hours or duration_hours > service.max_duration_hours:
+            violations.append("duration not supported")
 
     # Budget
     if total_cost > budget:
@@ -64,9 +68,10 @@ def check_service(service: Service, city: str, duration_hours: float, budget: fl
 def apply_filters(
     services: list[Service],
     city: str,
-    duration_hours: float,
+    duration_hours: float | None,
     budget: float,
     hidden_service_ids: set[int],
+    item_type: str = "any",
 ) -> tuple[list[FilterResult], list[FilterResult]]:
     """Partition services into (eligible, ineligible).
 
@@ -76,6 +81,8 @@ def apply_filters(
     ineligible: list[FilterResult] = []
 
     for svc in services:
+        if item_type != "any" and svc.item_type != item_type:
+            continue
         if svc.id in hidden_service_ids:
             continue  # hidden overrides exclude the service everywhere
         result = check_service(svc, city, duration_hours, budget)
