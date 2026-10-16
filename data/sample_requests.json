@@ -183,70 +183,105 @@
     "city": "Jaipur",
     "budget": 90000,
     "item_type": "product",
-    "customer_ref": "CUST-026"
+    "customer_ref": "CUST-026",
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 512
+    }
   },
   {
     "service_needed": "5G smartphone with great camera",
     "city": "Delhi",
     "budget": 60000,
     "item_type": "product",
-    "customer_ref": "CUST-027"
+    "customer_ref": "CUST-027",
+    "specs": {
+      "ram_gb": 8,
+      "five_g": true,
+      "camera_mp": 50
+    }
   },
   {
     "service_needed": "front load washing machine",
     "city": "Mumbai",
     "budget": 45000,
     "item_type": "product",
-    "customer_ref": "CUST-028"
+    "customer_ref": "CUST-028",
+    "specs": {
+      "type": "washing machine",
+      "capacity": 7
+    }
   },
   {
     "service_needed": "ergonomic office chair",
     "city": "Bengaluru",
     "budget": 20000,
     "item_type": "product",
-    "customer_ref": "CUST-029"
+    "customer_ref": "CUST-029",
+    "specs": {
+      "material": "fabric"
+    }
   },
   {
     "service_needed": "treadmill for home workout",
     "city": "Pune",
     "budget": 35000,
     "item_type": "product",
-    "customer_ref": "CUST-030"
+    "customer_ref": "CUST-030",
+    "specs": {
+      "type": "treadmill"
+    }
   },
   {
     "service_needed": "mirrorless camera for travel",
     "city": "Jaipur",
     "budget": 120000,
     "item_type": "product",
-    "customer_ref": "CUST-031"
+    "customer_ref": "CUST-031",
+    "specs": {
+      "type": "mirrorless",
+      "video": "4K"
+    }
   },
   {
     "service_needed": "exam notebook and pens",
     "city": "Delhi",
     "budget": 1500,
     "item_type": "product",
-    "customer_ref": "CUST-032"
+    "customer_ref": "CUST-032",
+    "specs": {
+      "format": "paperback"
+    }
   },
   {
     "service_needed": "pressure cooker and cookware",
     "city": "Mumbai",
     "budget": 6000,
     "item_type": "product",
-    "customer_ref": "CUST-033"
+    "customer_ref": "CUST-033",
+    "specs": {
+      "material": "stainless steel"
+    }
   },
   {
     "service_needed": "compact laptop for students",
     "city": "Bengaluru",
     "budget": 70000,
     "item_type": "product",
-    "customer_ref": "CUST-034"
+    "customer_ref": "CUST-034",
+    "specs": {
+      "ram_gb": 16
+    }
   },
   {
     "service_needed": "budget Android phone",
     "city": "Pune",
     "budget": 25000,
     "item_type": "product",
-    "customer_ref": "CUST-035"
+    "customer_ref": "CUST-035",
+    "specs": {
+      "five_g": true
+    }
   },
   {
     "service_needed": "camera for a wedding shoot",

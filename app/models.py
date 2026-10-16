@@ -36,6 +36,7 @@ class Service(SQLModel, table=True):
     remote_available: bool = Field(default=False)
     item_type: str = Field(default="service")  # service | product
     stock: Optional[int] = Field(default=None)
+    specs: Any = Field(default_factory=dict, sa_column=Column(JSON, nullable=False, default=dict))
     price_type: str  # "hourly" | "fixed"
     price: float
     min_duration_hours: Optional[float] = Field(default=None)

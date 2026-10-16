@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 
 from app.config import settings
 from app.services.filter_service import FilterResult
+from app.services.spec_service import score_specs
 
 
 @dataclass
@@ -31,6 +32,8 @@ class RankedResult:
     duration_fit: float
     pinned: bool = False
     rank: int = 0
+    spec_score: float = 0.0
+    spec_matches: list[dict] = field(default_factory=list)
 
 
 def _price_score(total_cost: float, budget: float) -> float:
@@ -69,6 +72,7 @@ def rank_results(
     duration_hours: float | None,
     budget: float,
     pinned_service_ids: set[int],
+    requested_specs: dict | None = None,
 ) -> list[RankedResult]:
     """Compute weighted scores, apply pin reordering, assign ranks."""
     ranked: list[RankedResult] = []
@@ -81,14 +85,22 @@ def rank_results(
         ls = _location_score(svc.city, request_city, svc.remote_available)
         rs = _rating_score(svc.rating)
         df = 1.0 if (svc.item_type == "product" or duration_hours is None) else _duration_fit(duration_hours, svc.min_duration_hours, svc.max_duration_hours)
-
-        weighted = (
+        requested = requested_specs or {}
+        spec_score, spec_matches = score_specs(svc.specs, requested) if svc.item_type == "product" and requested else (0.0, [])
+        if svc.item_type == "product" and requested:
+            weighted = (
+                settings.w_spec_similarity * sim + settings.w_spec * spec_score
+                + settings.w_spec_price * ps + settings.w_spec_location * ls
+                + settings.w_spec_rating * rs
+            )
+        else:
+            weighted = (
             settings.w_similarity * sim
             + settings.w_price * ps
             + settings.w_location * ls
             + settings.w_rating * rs
             + settings.w_duration * df
-        )
+            )
         final_score = round(100.0 * weighted, 2)
 
         rr = RankedResult(
@@ -99,6 +111,8 @@ def rank_results(
             location_score=ls,
             rating_score=rs,
             duration_fit=df,
+            spec_score=spec_score,
+            spec_matches=spec_matches,
             pinned=(svc.id in pinned_service_ids),
         )
         ranked.append(rr)

@@ -45,6 +45,7 @@ _W_SCORE = 6
 _W_NAME = 28
 _W_CAT = 20
 _W_TYPE = 9
+_W_SPECS = 42
 _W_CITY = 12
 _W_COST = 10
 _W_WHY = 60
@@ -98,7 +99,7 @@ def format_results_table(request: dict, response: dict, max_rows: int = 10) -> s
         lines.append(message)
         return "\n".join(lines)
 
-    lines.append(f"Results: {count}")
+    lines.append(f"Results: {response.get('returned', len(results))}")
 
     # -- Table header ---------------------------------------------------------
     sep = (
@@ -107,6 +108,7 @@ def format_results_table(request: dict, response: dict, max_rows: int = 10) -> s
         f"{'-' * _W_NAME}-"
         f"{'-' * _W_CAT}-"
         f"{'-' * _W_TYPE}-"
+        f"{'-' * _W_SPECS}-"
         f"{'-' * _W_CITY}-"
         f"{'-' * _W_COST}-"
         f"{'-' * _W_WHY}"
@@ -117,6 +119,7 @@ def format_results_table(request: dict, response: dict, max_rows: int = 10) -> s
         f"{'Name':<{_W_NAME}} "
         f"{'Category':<{_W_CAT}} "
         f"{'Type':<{_W_TYPE}} "
+        f"{'Key specs':<{_W_SPECS}} "
         f"{'City':<{_W_CITY}} "
         f"{'Cost':>{_W_COST}} "
         f"{'Why':<{_W_WHY}}"
@@ -133,8 +136,15 @@ def format_results_table(request: dict, response: dict, max_rows: int = 10) -> s
         name = item.get("name", "")
         category = item.get("category", "")
         item_type = item.get("item_type", "")
+        specs = item.get("specs", {}) or {}
+        requested_keys = list((item.get("parsed_specs") or request.get("specs") or {}).keys())
+        key_order = requested_keys + [key for key in specs if key != "brand" and key not in requested_keys]
+        key_parts = [_short_spec(k, specs[k]) for k in key_order if k in specs][:3]
+        key_specs = ", ".join(key_parts) if item_type == "product" else ""
+        if len(key_specs) > 40:
+            key_specs = key_specs[:37] + "..."
         item_city = item.get("city", "")
-        total_cost = item.get("total_cost", 0.0)
+        total_cost = item.get("total_cost", item.get("price", 0.0))
         reasons = item.get("reasons", [])
         why = reasons[0] if reasons else ""
 
@@ -150,6 +160,7 @@ def format_results_table(request: dict, response: dict, max_rows: int = 10) -> s
             f"{name:<{_W_NAME}} "
             f"{category:<{_W_CAT}} "
             f"{item_type:<{_W_TYPE}} "
+            f"{key_specs:<{_W_SPECS}} "
             f"{item_city:<{_W_CITY}} "
             f"{total_cost:>{_W_COST}.0f} "
             f"{why:<{_W_WHY}}"
@@ -183,6 +194,38 @@ def _load_env_file(path: Path) -> dict[str, str]:
             key, _, value = line.partition("=")
             env[key.strip()] = value.strip()
     return env
+
+
+def _parse_cli_specs(raw: str) -> dict:
+    parsed = {}
+    for pair in raw.split(","):
+        if "=" not in pair:
+            raise ValueError(f"Expected key=value in --specs: {pair}")
+        key, value = (part.strip() for part in pair.split("=", 1))
+        if value.lower() in ("true", "false"):
+            parsed[key] = value.lower() == "true"
+        else:
+            try:
+                number = float(value)
+                parsed[key] = int(number) if number.is_integer() else number
+            except ValueError:
+                parsed[key] = value
+    return parsed
+
+
+def _short_spec(key: str, value: object) -> str:
+    if key == "ram_gb": return f"RAM {value}GB"
+    if key == "storage_gb": return f"Storage {value}GB"
+    if key == "screen_inches": return f"Screen {value}\""
+    if key == "processor": return f"CPU {value}"
+    if key == "battery_mah": return f"Battery {value}mAh"
+    if key in ("camera_mp", "megapixels"): return f"Camera {value}MP"
+    if key == "five_g": return "5G" if value else "No 5G"
+    if key == "video": return str(value)
+    if key == "energy_rating_stars": return f"{value} star"
+    if key == "capacity_litres": return f"{value}L"
+    if key == "max_user_weight_kg": return f"{value}kg max"
+    return f"{key.replace('_', ' ')} {value}"
 
 
 def _get_api_key() -> str:
@@ -291,6 +334,8 @@ def main() -> None:
         metavar="AMOUNT",
         help="Budget in currency units (required for custom request)",
     )
+    parser.add_argument("--specs", help="Requested product specs as key=value pairs, e.g. ram_gb=16,storage_gb=512")
+    parser.add_argument("--require", help="Comma-separated required spec names, e.g. ram_gb,storage_gb")
 
     # Output / behaviour
     parser.add_argument(
@@ -315,15 +360,16 @@ def main() -> None:
     args = parser.parse_args()
 
     # -- Validate custom-request arguments ------------------------------------
-    custom_fields = [args.service_needed, args.city, args.budget]
+    custom_fields = [args.service_needed, args.city, args.budget, args.item_type]
     any_custom = any(f is not None for f in custom_fields)
     if any_custom:
         missing = []
         if args.service_needed is None:
             missing.append("--service-needed")
-        if args.city is None:
+        product_only = args.item_type == "product"
+        if args.city is None and not product_only:
             missing.append("--city")
-        if args.budget is None:
+        if args.budget is None and not product_only:
             missing.append("--budget")
         if missing:
             parser.error(
@@ -339,13 +385,19 @@ def main() -> None:
         if any_custom:
             req: dict = {
                 "service_needed": args.service_needed,
-                "city": args.city,
-                "budget": args.budget,
             }
+            if args.city is not None:
+                req["city"] = args.city
+            if args.budget is not None:
+                req["budget"] = args.budget
             if args.duration is not None:
                 req["duration_hours"] = args.duration
             if args.item_type is not None:
                 req["item_type"] = args.item_type
+            if args.specs:
+                req["specs"] = _parse_cli_specs(args.specs)
+            if args.require:
+                req["required_specs"] = [item.strip() for item in args.require.split(",") if item.strip()]
             _run_request(client, args.base_url, req, args.limit, args.include_ineligible)
             return
 

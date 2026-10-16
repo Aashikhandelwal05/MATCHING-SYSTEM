@@ -1,8 +1,15 @@
 # Environment & Secrets
 .env
+SWAGGER_GUIDE.md
+run guide
+
+# IDE
+.idea/
+.vscode/
 
 # Database
 *.db
+*.db.bak
 *.sqlite
 *.sqlite3
 
@@ -23,5 +30,13 @@ ENV/
 
 # Model Caches
 .cache/
+cache/
+**/cache/
 huggingface/
 models/
+**/models/
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth

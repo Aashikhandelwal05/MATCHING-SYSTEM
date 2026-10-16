@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 from pydantic import BaseModel, Field, field_validator, model_validator
+from app.services.spec_service import normalize_requested_specs
 
 
 # ---------------------------------------------------------------------------
@@ -19,6 +20,7 @@ class ServiceCreate(BaseModel):
     remote_available: bool = False
     item_type: str = "service"
     stock: Optional[int] = None
+    specs: dict[str, Any] = Field(default_factory=dict)
     price_type: str
     price: float = Field(..., gt=0)
     min_duration_hours: Optional[float] = Field(None, gt=0)
@@ -81,6 +83,7 @@ class ServiceRead(BaseModel):
     remote_available: bool
     item_type: str
     stock: Optional[int]
+    specs: dict[str, Any] = Field(default_factory=dict)
     price_type: str
     price: float
     min_duration_hours: Optional[float]
@@ -113,15 +116,26 @@ class BulkUploadResponse(BaseModel):
 
 class MatchRequest(BaseModel):
     service_needed: str = Field(..., min_length=1, max_length=500)
-    city: str = Field(..., min_length=1, max_length=80)
+    city: Optional[str] = Field(None, min_length=1, max_length=80)
     duration_hours: Optional[float] = Field(None, gt=0)
-    budget: float = Field(..., gt=0)
+    budget: Optional[float] = Field(None, gt=0)
+    max_price: Optional[float] = Field(None, gt=0)
     item_type: str = "any"
     customer_ref: Optional[str] = Field(None, max_length=100)
     timeline: Optional[str] = None
     notes: Optional[str] = Field(None, max_length=1000)
     limit: int = Field(10, ge=1, le=50)
     include_ineligible: bool = False
+    specs: Optional[dict[str, Any]] = None
+    required_specs: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_spec_fields(self) -> "MatchRequest":
+        try:
+            normalize_requested_specs(self.specs, self.required_specs, self.service_needed + " " + (self.notes or ""))
+        except ValueError as exc:
+            raise ValueError(str(exc)) from exc
+        return self
 
     @field_validator("service_needed", "city", "customer_ref", "timeline", "notes", mode="before")
     @classmethod
@@ -152,6 +166,14 @@ class MatchResultItem(BaseModel):
     reasons: list[str]
     eligible: bool
     violations: list[str]
+    specs: dict[str, Any] = Field(default_factory=dict)
+    spec_matches: list[dict[str, Any]] = Field(default_factory=list)
+    parsed_specs: dict[str, Any] = Field(default_factory=dict)
+    semantic_score: Optional[float] = None
+    filter_or_spec_score: Optional[float] = None
+    final_score: Optional[float] = None
+    match_tier: Optional[str] = None
+    explanation: Optional[str] = None
 
 
 class MatchResponse(BaseModel):
@@ -159,7 +181,7 @@ class MatchResponse(BaseModel):
     count: int
     returned: int
     message: str
-    results: list[MatchResultItem]
+    results: list[dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------

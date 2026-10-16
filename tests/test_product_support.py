@@ -12,6 +12,7 @@ from app.services.filter_service import apply_filters, check_service
 from app.services.ranking_service import rank_results
 from app.services.filter_service import FilterResult
 from app.services.explanation_service import generate_reasons
+from app.services.spec_service import score_specs
 from scripts.generate_dummy_data import generate_products, generate_services
 
 
@@ -60,6 +61,24 @@ def test_mixed_ranked_list_and_product_duration_fit():
 
 def test_generator_has_exact_listing_type_counts():
     rows = generate_services() + generate_products()
-    assert len(rows) == 320
-    assert sum(row["item_type"] == "service" for row in rows) == 240
-    assert sum(row["item_type"] == "product" for row in rows) == 80
+    assert len(rows) == 1400
+    assert sum(row["item_type"] == "service" for row in rows) == 1000
+    assert sum(row["item_type"] == "product" for row in rows) == 400
+    assert all(len(row["specs"]) >= 3 for row in rows if row["item_type"] == "product")
+
+
+def test_specs_rank_product_meeting_all_specs_above_partial_match():
+    wanted = {"ram_gb": 16, "storage_gb": 512, "processor": "i5"}
+    complete = product(id=11, specs={"ram_gb": 16, "storage_gb": 512, "processor": "Intel Core i5"})
+    partial = product(id=12, specs={"ram_gb": 8, "storage_gb": 256, "processor": "Intel Core i7"})
+    ranked = rank_results([FilterResult(partial, True, [], 30000), FilterResult(complete, True, [], 30000)], [0.8, 0.8], "Jaipur", None, 50000, set(), wanted)
+    assert ranked[0].filter_result.service.id == 11
+    assert ranked[0].spec_score == 1.0
+
+
+def test_product_spec_weights_do_not_change_service_ranking():
+    service = Service(id=1, code="SVC-W", name="Camera service", category="Photography", description="", provider_name="P", city="Jaipur", remote_available=False, item_type="service", stock=None, price_type="fixed", price=1000, min_duration_hours=1, max_duration_hours=2, available=True, available_days="Mon-Fri", rating=4)
+    fr = FilterResult(service, True, [], 1000)
+    baseline = rank_results([fr], [.7], "Jaipur", 1, 5000, set())[0].score
+    with_requested = rank_results([fr], [.7], "Jaipur", 1, 5000, set(), {"ram_gb":16})[0].score
+    assert baseline == with_requested

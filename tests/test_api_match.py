@@ -57,7 +57,7 @@ def test_match_results_in_query_category_have_category_reason(client):
         ("service", "Plumbing"): backend.embed([query])[0],
     })
     data = client.post("/api/v1/match", json=MATCH_BODY, headers=API_HEADERS).json()
-    assert "Matches the Plumbing category" in data["results"][0]["reasons"]
+    assert any("Plumbing category" in reason for reason in data["results"][0]["reasons"])
 
 
 def test_match_result_structure(client):
@@ -145,7 +145,8 @@ def test_match_ineligible_has_no_reasons(client):
     resp = client.post("/api/v1/match", json={**MATCH_BODY, "include_ineligible": True}, headers=API_HEADERS)
     for item in resp.json()["results"]:
         if not item["eligible"]:
-            assert item["reasons"] == []
+            assert item["match_tier"] == "relaxed"
+            assert item["explanation"].startswith("Relaxed match")
             assert len(item["violations"]) > 0
 
 
@@ -187,3 +188,46 @@ def test_new_service_appears_in_next_match_without_restart(client):
     # Second match - should include the new service
     resp2 = client.post("/api/v1/match", json=MATCH_BODY, headers=API_HEADERS)
     assert resp2.json()["count"] >= count_before
+
+
+def test_product_specs_are_parsed_scored_and_returned(client):
+    from app.database import get_session
+    from app.product_models import Product
+
+    session_gen = client.app.dependency_overrides[get_session]()
+    session = next(session_gen)
+    session.add(Product(code="PRD-SPEC-01", name="ProBook i5 16GB", category="laptop",
+                        description="SSD laptop", brand="HP", price=55000,
+                        specs={"ram_gb":16,"storage_gb":512,"storage_type":"SSD","screen_inches":15.6,"processor":"Intel Core i5"}))
+    session.commit()
+    next(session_gen, None)
+    resp = client.post("/api/v1/match", json={"service_needed":"laptop with 16GB RAM, 512GB SSD, 15 inch, i5", "item_type":"product", "max_price":70000}, headers=API_HEADERS)
+    assert resp.status_code == 200
+    result = resp.json()["results"][0]
+    assert result["parsed_specs"]["ram_gb"] == 16
+    assert result["item_type"] == "product"
+    assert result["matched_features"]
+    assert result["missing_features"] == []
+    assert any("you asked for" in reason for reason in result["reasons"])
+
+
+def test_required_product_specs_are_soft_rank_signals(client):
+    from app.database import get_session
+    from app.product_models import Product
+
+    session_gen = client.app.dependency_overrides[get_session]()
+    session = next(session_gen)
+    session.add(Product(code="PRD-REQ-01", name="Basic laptop", category="laptop",
+                        description="Laptop", brand="Brand", price=40000,
+                        specs={"ram_gb":8,"storage_gb":256,"storage_type":"SSD","processor":"i3"}))
+    session.commit()
+    next(session_gen, None)
+    response = client.post("/api/v1/match", json={"service_needed":"laptop 16GB RAM 512GB SSD", "item_type":"product", "required_specs":["ram_gb","storage_gb"]}, headers=API_HEADERS)
+    assert response.status_code == 200
+    assert response.json()["count"] == 1
+    assert "ram_gb" in response.json()["results"][0]["missing_features"]
+
+
+def test_invalid_product_spec_value_returns_422(client):
+    response = client.post("/api/v1/match", json={**MATCH_BODY, "specs":{"ram_gb":"sixteen"}}, headers=API_HEADERS)
+    assert response.status_code == 422

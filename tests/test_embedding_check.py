@@ -8,6 +8,7 @@ from sqlalchemy.pool import StaticPool
 from app.models import Embedding, Service
 from app.services.embedding import DummyBackend
 from app.services.embedding_check import load_versioned_embeddings
+from app.services.category_service import CategoryIndex
 from app.services.vector_store import VectorStore
 
 
@@ -38,4 +39,5 @@ def test_mismatched_embedding_version_reembeds_all_items(caplog):
         stored = session.exec(select(Embedding).where(Embedding.service_id == service.id)).one()
         assert stored.model_version == backend.model_version
         assert len(store) == 1
+        assert len(CategoryIndex.build([service], backend).prototypes) == 1
         assert "re-embedding all 1 items" in caplog.text

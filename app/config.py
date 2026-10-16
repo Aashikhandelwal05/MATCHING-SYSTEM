@@ -30,6 +30,13 @@ class Settings(BaseSettings):
     w_rating: float = 0.10
     w_duration: float = 0.05
 
+    # Product ranking weights used only when product specs are requested.
+    w_spec_similarity: float = 0.35
+    w_spec: float = 0.30
+    w_spec_price: float = 0.15
+    w_spec_location: float = 0.10
+    w_spec_rating: float = 0.10
+
     # Logging
     log_level: str = "INFO"
 
@@ -41,6 +48,9 @@ class Settings(BaseSettings):
                 f"Ranking weights must sum to 1.0 but got {total:.10f}. "
                 "Check W_SIMILARITY, W_PRICE, W_LOCATION, W_RATING, W_DURATION."
             )
+        product_total = round(self.w_spec_similarity + self.w_spec + self.w_spec_price + self.w_spec_location + self.w_spec_rating, 10)
+        if abs(product_total - 1.0) > 1e-9:
+            raise ValueError("Product spec ranking weights must sum to 1.0")
         return self
 
 

@@ -1,159 +1,93 @@
-"""evaluate.py – Precision@5 on golden_queries.json.
-
-Runs each golden query through the matching pipeline directly (no HTTP).
-Usage:
-    python eval/evaluate.py [--backend dummy|sentence_transformers]
-"""
+"""Golden-query evaluation through the live FastAPI matching endpoint."""
 from __future__ import annotations
 
 import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
-# Allow running from project root
-sys.path.insert(0, str(Path(__file__).parent.parent))
-
-import asyncio
-from sqlmodel import Session, select
-
-from app.config import settings
-from app.database import create_db_and_tables, engine
-from app.models import Override, Service
-from app.services.embedding import get_backend
-from app.services.explanation_service import generate_reasons
-from app.services.filter_service import apply_filters
-from app.services.ingestion_service import _service_text
-from app.services.matching_service import compute_similarities
-from app.services.ranking_service import rank_results
-from app.services.vector_store import VectorStore
-from app.services.category_service import CategoryIndex
-
-GOLDEN_FILE = Path(__file__).parent.parent / "data" / "golden_queries.json"
-K = 5
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN_FILE = ROOT / "data" / "golden_queries.json"
+CHECKS = [
+    {"service_needed": "plumber for water leak", "item_type": "service", "city": "Jaipur", "duration_hours": 2, "budget": 3000},
+    {"service_needed": "laptop with 32GB RAM and 1TB SSD", "item_type": "product", "budget": 200000},
+    {"service_needed": "light laptop i7 16GB RAM", "item_type": "product", "budget": 120000},
+    {"service_needed": "phone with 8GB RAM, 5G and 50MP camera", "item_type": "product", "budget": 40000},
+    {"service_needed": "camera for a wedding shoot", "item_type": "any", "city": "Delhi", "budget": 60000},
+]
 
 
-async def run_query(
-    query: dict,
-    session: Session,
-    store: VectorStore,
-    backend,
-    category_index: CategoryIndex,
-) -> list[dict]:
-    """Run one query through the pipeline, return top-K results."""
-    overrides_db = session.exec(select(Override)).all()
-    hidden_ids = {ov.service_id for ov in overrides_db if ov.action == "hide"}
-    pinned_ids = {ov.service_id for ov in overrides_db if ov.action == "pin"}
-
-    all_services = session.exec(select(Service)).all()
-    eligible_frs, _ = apply_filters(
-        all_services,
-        query["city"],
-        query.get("duration_hours"),
-        query["budget"],
-        hidden_ids,
-        query.get("item_type", "any"),
-    )
-
-    _, kept_frs, similarities, _, _, _ = compute_similarities(
-        eligible_frs,
-        store,
-        backend,
-        query["service_needed"],
-        query.get("notes"),
-        settings.min_similarity,
-        category_index,
-        query.get("item_type", "any"),
-        settings.outside_category_min_similarity,
-        settings.in_category_min_similarity,
-    )
-
-    ranked = rank_results(kept_frs, similarities, query["city"], query.get("duration_hours"), query["budget"], pinned_ids)
-    top_k = ranked[:K]
-    return [
-        {
-            "rank": r.rank,
-            "name": r.filter_result.service.name,
-            "category": r.filter_result.service.category,
-            "score": r.score,
-        }
-        for r in top_k
-    ]
-
-
-async def main(backend_name: str) -> None:
+def main(backend_name: str) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     os.environ["EMBEDDING_BACKEND"] = backend_name
+    sys.path.insert(0, str(ROOT))
+    from fastapi.testclient import TestClient
+    from app.main import create_app
+    from app.config import settings
+    from app.services.spec_service import required_spec_satisfied
 
-    create_db_and_tables()
-    backend = get_backend(backend_name, settings.embedding_model)
-
-    # Load vector store
-    store = VectorStore()
-    with Session(engine) as session:
-        services = session.exec(select(Service)).all()
-        if not services:
-            print("ERROR: No services in database. Run scripts/seed_db.py first.")
-            return
-
-        service_ids = [svc.id for svc in services]
-        service_texts = [
-            _service_text(svc.name, svc.category, svc.description)
-            for svc in services
-        ]
-        vectors = backend.embed(service_texts)
-        store.load(service_ids, list(vectors))
-        category_index = CategoryIndex.build(services, backend)
-
-    golden = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
-    print(f"\nEvaluating {len(golden)} queries with backend={backend_name}\n")
-    print(f"{'#':>3}  {'Query':<55} {'P@5':>5}  Top-3 results")
-    print("-" * 100)
-
-    precisions = []
-    service_precisions = []
-    product_precisions = []
-    zero_result_count = 0
-
-    with Session(engine) as session:
-        for i, query in enumerate(golden, 1):
-            results = await run_query(query, session, store, backend, category_index)
-            relevant_cats = set(query["relevant_categories"])
-
-            if not results:
-                zero_result_count += 1
-                prec = None
-                prec_str = " N/A"
+    queries = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
+    api_headers = {"X-API-Key": settings.api_key}
+    service_p, product_p, mixed_p, spec_p = [], [], [], []
+    precision_at_10, reciprocal_ranks, hits_at_10, latencies_ms = [], [], [], []
+    empty = 0
+    with TestClient(create_app()) as client:
+        print(f"Evaluating {len(queries)} golden queries through POST /api/v1/match with {backend_name}\n")
+        for i, query in enumerate(queries, 1):
+            request_started = time.perf_counter()
+            response = client.post("/api/v1/match", json=query, headers=api_headers)
+            latencies_ms.append((time.perf_counter() - request_started) * 1000)
+            if response.status_code != 200:
+                print(f"{i:02}. ERROR {response.status_code}: {response.text[:180]}")
+                continue
+            rows = response.json()["results"][:5]
+            cats = set(query.get("relevant_categories", [query.get("expected_category", "")]))
+            p_at5 = sum(row.get("category") in cats for row in rows) / min(5, len(rows)) if rows else 0.0
+            rows10 = response.json()["results"][:10]
+            relevant_ranks = [rank for rank, row in enumerate(rows10, 1) if row.get("category") in cats]
+            precision_at_10.append(sum(row.get("category") in cats for row in rows10) / min(10, len(rows10)) if rows10 else 0.0)
+            reciprocal_ranks.append(1.0 / relevant_ranks[0] if relevant_ranks else 0.0)
+            hits_at_10.append(float(bool(relevant_ranks)))
+            if not rows:
+                empty += 1
+            kind = query.get("item_type", "service")
+            (service_p if kind == "service" else product_p if kind == "product" else mixed_p).append(p_at5)
+            expected = query.get("expected_specs")
+            if expected is not None:
+                spec_score = (sum(all(required_spec_satisfied(k, v, row.get("specs", {}).get(k)) for k, v in expected.items()) for row in rows)
+                              / min(5, len(rows))) if rows else 0.0
+                spec_p.append(spec_score)
             else:
-                hits = sum(1 for r in results if r["category"] in relevant_cats)
-                prec = hits / len(results)
-                precisions.append(prec)
-                if query.get("item_type", "service") == "product":
-                    product_precisions.append(prec)
-                elif query.get("item_type", "service") == "service":
-                    service_precisions.append(prec)
-                prec_str = f"{prec:.2f}"
+                spec_score = None
+            print(f"{i:02}. P@5={p_at5:.2f} spec={spec_score if spec_score is not None else '-'} {query['service_needed'][:58]}")
 
-            query_text = query["service_needed"][:53]
-            top3 = ", ".join(f"{r['name'][:20]}({r['category'][:8]})" for r in results[:3])
-            print(f"{i:>3}. {query_text:<55} {prec_str:>5}  {top3}")
+        def avg(values: list[float]) -> float:
+            return sum(values) / len(values) if values else 0.0
+        print("\nService Precision@5: {:.4f} ({} queries)".format(avg(service_p), len(service_p)))
+        print("Product Precision@5: {:.4f} ({} queries)".format(avg(product_p), len(product_p)))
+        print("Spec precision@5: {:.4f} ({} queries)".format(avg(spec_p), len(spec_p)))
+        print("Mixed-query average: {:.4f} ({} queries)".format(avg(mixed_p), len(mixed_p)))
+        print(f"Empty queries: {empty}")
+        print("Precision@10: {:.4f}".format(avg(precision_at_10)))
+        print("MRR@10: {:.4f}".format(avg(reciprocal_ranks)))
+        print("Hit Rate@10: {:.4f}".format(avg(hits_at_10)))
+        print("Average endpoint latency: {:.2f} ms".format(avg(latencies_ms)))
 
-    print("-" * 100)
-    if precisions:
-        avg = sum(precisions) / len(precisions)
-        print(f"\nAverage Precision@{K}: {avg:.4f}  ({len(precisions)} queries evaluated)")
-        service_avg = sum(service_precisions) / len(service_precisions) if service_precisions else 0.0
-        product_avg = sum(product_precisions) / len(product_precisions) if product_precisions else 0.0
-        print(f"Service-query average Precision@{K}: {service_avg:.4f}  ({len(service_precisions)} queries)")
-        print(f"Product-query average Precision@{K}: {product_avg:.4f}  ({len(product_precisions)} queries)")
-    else:
-        print(f"\nNo queries returned results.")
-    if zero_result_count:
-        print(f"Queries with zero results: {zero_result_count}")
+        print("\nFive requested API examples (top 3 results):")
+        for request in CHECKS:
+            response = client.post("/api/v1/match", json=request, headers=api_headers)
+            payload = response.json()
+            payload["returned"] = min(3, len(payload.get("results", [])))
+            payload["results"] = payload.get("results", [])[:3]
+            print(f"\nREQUEST {json.dumps(request, ensure_ascii=False)}")
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--backend", default="sentence_transformers", choices=["dummy", "sentence_transformers"])
     args = parser.parse_args()
-    asyncio.run(main(args.backend))
+    main(args.backend)

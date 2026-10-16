@@ -5,9 +5,14 @@ import numpy as np
 from sqlmodel import Session, select
 
 from app.models import Embedding, Service
+from app.product_models import Product
+from app.product_schemas import ProductCreate
+from app.product_models import Product
+from app.product_schemas import ProductCreate
 from app.schemas import ServiceCreate
 from app.services.embedding import EmbeddingBackend
 from app.services.vector_store import VectorStore
+from app.services.spec_service import specs_text
 
 
 def _service_text(name: str, category: str, description: str) -> str:
@@ -22,6 +27,53 @@ def _service_text(name: str, category: str, description: str) -> str:
     return f"{category} service: {name}."
 
 
+def _listing_text(svc: Service) -> str:
+    if svc.item_type == "service":
+        return _service_text(svc.name, svc.category, svc.description)
+    parts = [svc.name, svc.category, (svc.description or "").strip(), specs_text(svc.specs)]
+    return ". ".join(part for part in parts if part)
+
+
+def _product_listing_text(product: Product) -> str:
+    return ". ".join(part for part in (
+        product.name, product.category, product.description or "", specs_text(product.specs),
+    ) if part)
+
+
+def ingest_product(body: ProductCreate, session: Session, store: VectorStore, backend: EmbeddingBackend) -> Product:
+    product = Product(**body.model_dump())
+    session.add(product)
+    session.flush()
+    vec = backend.embed([_product_listing_text(product)])[0]
+    session.add(Embedding(record_id=product.id, record_type="product",
+                          vector=vec.astype(np.float32).tobytes(),
+                          model_version=backend.model_version, service_id=None))
+    session.commit()
+    session.refresh(product)
+    store.add(product.id, vec, item_type="product")
+    return product
+
+
+def _product_listing_text(product: Product) -> str:
+    return ". ".join(part for part in (
+        product.name, product.category, product.description or "", specs_text(product.specs),
+    ) if part)
+
+
+def ingest_product(body: ProductCreate, session: Session, store: VectorStore, backend: EmbeddingBackend) -> Product:
+    product = Product(**body.model_dump())
+    session.add(product)
+    session.flush()
+    vec = backend.embed([_product_listing_text(product)])[0]
+    session.add(Embedding(record_id=product.id, record_type="product",
+                          vector=vec.astype(np.float32).tobytes(),
+                          model_version=backend.model_version, service_id=None))
+    session.commit()
+    session.refresh(product)
+    store.add(product.id, vec, item_type="product")
+    return product
+
+
 def ingest_service(
     body: ServiceCreate,
     session: Session,
@@ -34,7 +86,7 @@ def ingest_service(
     session.flush()  # assigns svc.id without committing
 
     # Embed
-    text = _service_text(svc.name, svc.category, svc.description)
+    text = _listing_text(svc)
     vec: np.ndarray = backend.embed([text])[0]
 
     # Persist embedding as raw float32 bytes (portable across SQLite & Postgres)
@@ -61,7 +113,7 @@ def refresh_service_embedding(
     backend: EmbeddingBackend,
 ) -> None:
     """Recompute and persist the embedding for an existing service."""
-    text = _service_text(svc.name, svc.category, svc.description)
+    text = _listing_text(svc)
     vec: np.ndarray = backend.embed([text])[0]
     blob = vec.astype(np.float32).tobytes()
 

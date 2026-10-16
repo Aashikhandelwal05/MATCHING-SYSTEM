@@ -92,12 +92,22 @@ pytest tests/ -v --tb=short
 ## Running the Evaluation
 
 ```bash
-# With real embedding model (requires internet for first run)
+# With the configured Sentence Transformer embedding model
 python eval/evaluate.py --backend sentence_transformers
 
 # With dummy backend (offline)
 python eval/evaluate.py --backend dummy
 ```
+
+Latest measured results on the 66 golden queries (1,000 services and 400 products):
+
+| Pipeline | Overall Precision@5 | Spec Precision@5 | Mixed-query average | Precision@10 | MRR@10 | Hit Rate@10 | Empty queries | Average latency |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Bi-Encoder fallback (earlier run) | 0.9848* | 0.9300 | 0.8333 | 0.9848 | 0.9848 | 0.9848 | 0 | 55.04 ms |
+| Cross-Encoder enabled; local fallback used (latest run) | 0.9848* | 0.9300 | 0.8333 | 0.9848 | 0.9848 | 0.9848 | 0 | 49.89 ms |
+| Cross-Encoder active | Not measured: no local model snapshot was found | — | — | — | — | — | — | — |
+
+Both measured runs used `all-MiniLM-L6-v2` for embeddings. In the latest run, `CROSS_ENCODER_ENABLED=true`, but the model resolver did not find a local snapshot, so matching used the Bi-Encoder fallback. `*` Overall Precision@5 is calculated from the reported service (1.0000), product (1.0000), and mixed (0.8333) averages across 40, 20, and 6 queries respectively. The Cross-Encoder loader resolves local snapshots only and does not download model files during matching. Re-run evaluation after confirming `cross-encoder/ms-marco-MiniLM-L-6-v2` is cached where the active Python environment can see it.
 
 ---
 
@@ -153,10 +163,12 @@ python scripts/generate_dummy_data.py
 ```
 
 Writes:
-- `data/services.csv` — 320 listings (240 services across 20 categories × 12 services, plus 80 products across 8 categories × 10 products)
-- `data/services.json` — same data as JSON
-- `data/sample_requests.json` — 25 sample client forms
-- `data/golden_queries.json` — 40 evaluation queries
+- `data/services.csv` — 1,000 services across 20 categories × 50 services
+- `data/services.json` — the same 1,000 service records as JSON
+- `data/products.csv` and `data/products.json` — 400 separate products across 8 categories × 50 products
+- All generated listings have populated required fields, non-empty descriptions, and complete product spec values; the generator asserts these checks.
+- `data/sample_requests.json` — 41 sample client forms, including product-spec examples
+- `data/golden_queries.json` — service, 20 product-spec, and 6 mixed-category queries
 
 ---
 
@@ -166,31 +178,48 @@ Writes:
 python scripts/seed_db.py
 ```
 
-Safe to run multiple times — existing service codes are not duplicated; embeddings are refreshed from current listing text.
+Safe to rerun — removes obsolete product rows from `services`, reconciles service rows to `services.csv`, reloads products from `products.json`, and refreshes embeddings for both types.
 
 ---
 
 ## How Matching Works
 
 1. **Validate & Save** — Pydantic validates the request form; it is saved to `customer_requests`.
-2. **Hard Filter** — `filter_service.py` checks: `available`, city/remote, duration window, budget. Hidden services are excluded entirely.
-3. **Similarity** — The request text is embedded with `all-MiniLM-L6-v2`. Service text is `{category} service: {name}. {description}`. Cosine similarity is computed against all service embeddings (dot product on L2-normalised vectors). Services below `MIN_SIMILARITY` (default 0.30) are dropped.
-4. **Weighted Score** — `ranking_service.py` combines similarity (60%), price (15%), location (10%), rating (10%), and duration fit (5%) into a 0–100 score. Pinned services sort first among eligible results.
-5. **Explain & Save** — `explanation_service.py` generates match reasons. Only returned results are saved to `match_results`.
+2. **Route & filter** — Explicit `item_type` selects a dataset; `any` uses category prototypes and searches both when close cross-type categories compete. Services retain availability, city/remote, duration, budget, and hidden rules. Products use optional budget and required-spec filters only.
+3. **Candidate retrieval** — For each selected domain, the in-memory bi-encoder retrieves up to 25 candidates from visible records in the routed category. Category and hidden status are the only strict candidate filters; service city, budget, duration, availability, and product budget/specs are soft-scored.
+4. **Rerank** — When locally cached, `cross-encoder/ms-marco-MiniLM-L-6-v2` reranks the bounded candidate set. It is loaded once on first use and never downloaded by the request path. If unavailable, normalized bi-encoder scores are used. The final score is `0.55 × semantic + 0.35 × constraint/spec + 0.10 × admin/feedback` (0–100), with exact matches ordered ahead of relaxed matches.
+5. **Explain & Save** — Results expose semantic, constraint/spec, and final scores, match tier, and a human-readable explanation. Only returned results are saved to `match_results`.
 
 ---
 
 ## API Endpoints
 
+`POST /api/v1/records` accepts both record types. Send `item_type: "product"` with product fields to store the listing in the separate `products` table; product-shaped bodies with `brand`/`specs` and without service-only fields are also recognized. Product requests do not need `provider_name`, `city`, or `price_type`.
+
+```json
+{
+  "item_type": "product",
+  "code": "TEST-LAPTOP-001",
+  "name": "Example Laptop",
+  "category": "laptop",
+  "brand": "Example",
+  "description": "Laptop for programming and everyday work.",
+  "price": 55000,
+  "specs": {"ram_gb": 16, "storage_gb": 512, "storage_type": "SSD"}
+}
+```
+
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | GET | `/health` | None | Status and services loaded |
 | GET | `/api/v1/health` | None | Same health payload (versioned URL) |
-| POST | `/api/v1/records` | ✓ | Add one service |
-| POST | `/api/v1/records/bulk` | ✓ | Bulk upload CSV or JSON (max 5 MB, 1000 rows) |
+| POST | `/api/v1/records` | ✓ | Add a service or product (product uses `item_type: "product"` or a product-shaped body) |
+| POST | `/api/v1/records/bulk` | ✓ | Bulk upload services or product rows marked `item_type=product` (max 5 MB, 1000 rows) |
 | GET | `/api/v1/records/{id}` | ✓ | Get one service |
 | DELETE | `/api/v1/records/{id}` | ✓ | Delete service + embedding |
 | POST | `/api/v1/match` | ✓ | Run matching pipeline |
+| POST | `/api/v1/products` | ✓ | Product-specific create alias |
+| POST | `/api/v1/products/bulk` | ✓ | Product-specific bulk upload alias |
 | POST | `/api/v1/feedback` | ✓ | Record user action on a match result |
 | POST | `/api/v1/admin/override` | ✓ | Pin or hide a service |
 | DELETE | `/api/v1/admin/override/{service_id}` | ✓ | Remove an override |
@@ -265,7 +294,30 @@ curl -X POST http://localhost:8000/api/v1/feedback \
 - **`timeline` field**: Stored in `customer_requests` but not used in scoring — per spec.
 - **No fine-tuning**: The pretrained model is used as-is with no training or fine-tuning.
 - **SQLite for dev**: The `DATABASE_URL` in `.env` determines the DB. Change it to a Postgres URL with no other code changes.
-- **Data reset after this schema update**: There are no migrations. Delete the development SQLite file (normally `matching_system.db`) and run `python scripts/seed_db.py` again. The seed contains 320 listings: 240 services and 80 products.
-- **Products**: Product records use `item_type: "product"`, fixed prices, nullable duration fields, and `stock`. For match requests, `duration_hours` is optional and `item_type` accepts `service`, `product`, or `any` (the default). `limit` defaults to 10 and accepts 1–50; `count` reports all eligible items and `returned` reports the list size. For products, `remote_available` means delivery is available.
+- **Refresh after changing generated data**: Run `python scripts/generate_dummy_data.py` and then `python scripts/seed_db.py`. The seed reconciles the database to 1,000 service rows and 400 separate product rows.
+
+## Product specs
+
+Structured product features are stored separately from service records in `products`. `services.csv` and `services.json` contain services only; `products.csv` and `products.json` contain products only.
+
+## Product matching
+
+The generated catalog contains 1,000 services and 400 products (50 per category across 8 product categories). Product-only records are exported to `data/products.json` with only `code`, `name`, `brand`, `category`, `price`, `specs`, and `description`. The product table and response omit city, inventory, stock, availability, and duration; service rows retain their existing fields and rules. Run `python scripts/seed_db.py` after regenerating data; it safely refreshes records and embeddings. Cross-encoder settings are `CROSS_ENCODER_ENABLED` and `CROSS_ENCODER_MODEL`; ranking uses local weights only and falls back to the bi-encoder if they are unavailable.
+
+Use the shared `POST /api/v1/match` endpoint with `item_type: "product"`; city and duration are not required, and optional `budget` is the maximum product price. The deterministic parser extracts features from `service_needed`; explicit `specs` and must-have `required_specs` are supported. Product category, optional budget, and required specs are hard filters. Feature coverage (0.60), text similarity (0.30), and price (0.10 when a maximum is supplied) determine the 0–100 score. Configure `PRODUCT_W_FEATURE`, `PRODUCT_W_SIMILARITY`, and `PRODUCT_W_PRICE`; they must be non-negative and sum to 1.0. Without a maximum price, its weight moves to feature coverage.
+
+Example request to the existing match endpoint:
+
+```json
+{"service_needed":"laptop with 32GB RAM and 1TB SSD","item_type":"product","budget":120000,"specs":{"ram_gb":32,"storage_gb":1024},"required_specs":["ram_gb","storage_gb"]}
+```
+
+The response is one ranked list. Product results include `item_type`, `rank`, `score`, `name`, `category`, `brand`, `price`, `specs`, `spec_matches`, `parsed_specs`, `matched_features`, `missing_features`, and reasons such as `16 GB RAM (you asked for 16 GB)`. Reseed both tables with `python scripts/seed_db.py`; regenerate both catalogs with `python scripts/generate_dummy_data.py`.
+
+**Assumptions:** laptop/notebook/MacBook requests map to `laptop`; phone/smartphone/mobile/iPhone/Android map to `mobile`; recognizable terms for the other existing product categories narrow to those categories. If no category is recognized, all products are compared. Text matching is case-insensitive exact (processor family spelling is normalized), booleans must match exactly, numeric features must meet or exceed the request, and cosine similarity is clamped to [0, 1].
+
+## Matching behavior
+
+- **Products**: Product requests use this same endpoint with `item_type: "product"`; city, duration, availability, and stock do not participate. Product category, optional `budget` maximum, and required specs are hard filters. `limit` defaults to 10 and accepts 1–50.
 - **Pin override**: A pin only reorders eligible services; it never bypasses hard constraints. A hidden service is excluded from all outputs, including `include_ineligible=true`.
 - **Low similarity**: Services dropped for low similarity are never shown, even with `include_ineligible=true`. If all are dropped, `count=0` is returned with a descriptive message.

@@ -1,6 +1,7 @@
 """SQLModel database engine, session, and table creation."""
 from __future__ import annotations
 
+from sqlalchemy import inspect
 from sqlmodel import SQLModel, create_engine, Session
 from app.config import settings
 
@@ -17,9 +18,21 @@ engine = create_engine(
 )
 
 
-def create_db_and_tables() -> None:
-    """Create all tables defined in models.py (safe to call multiple times)."""
-    SQLModel.metadata.create_all(engine)
+def create_db_and_tables(target_engine=engine) -> None:
+    """Create tables and apply safe additive fixes for older dev SQLite files.
+
+    ``create_all`` creates new tables but deliberately does not alter existing
+    ones. Older development databases therefore need the specs column added
+    before ORM queries select the current Service model.
+    """
+    SQLModel.metadata.create_all(target_engine)
+    if target_engine.dialect.name == "sqlite":
+        columns = {column["name"] for column in inspect(target_engine).get_columns("services")}
+        if "specs" not in columns:
+            with target_engine.begin() as connection:
+                connection.exec_driver_sql(
+                    "ALTER TABLE services ADD COLUMN specs JSON NOT NULL DEFAULT '{}'"
+                )
 
 
 def get_session():

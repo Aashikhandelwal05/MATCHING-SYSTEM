@@ -223,3 +223,13 @@ class TestFormatResultsTableWhyTruncation:
     def test_truncated_reason_ends_with_ellipsis(self):
         data_row = next(l for l in self.output.splitlines() if l and l[0] == "1")
         assert "..." in data_row
+
+
+def test_product_key_specs_column_is_relevant_and_short():
+    result = _make_result()
+    result.update({"item_type":"product", "specs":{"ram_gb":16,"storage_gb":512,"screen_inches":15.6,"processor":"Intel Core i5"}, "parsed_specs":{"ram_gb":16,"storage_gb":512,"screen_inches":15}})
+    output = format_results_table(_make_request(), _make_response([result]))
+    assert "Key specs" in output
+    assert "RAM 16GB, Storage 512GB" in output
+    data_row = next(l for l in output.splitlines() if l and l[0] == "1")
+    assert len(data_row) < 250

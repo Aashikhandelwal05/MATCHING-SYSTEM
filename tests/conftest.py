@@ -5,6 +5,7 @@ import os
 
 # Force dummy backend and test settings BEFORE any app imports
 os.environ["EMBEDDING_BACKEND"] = "dummy"
+os.environ["CROSS_ENCODER_ENABLED"] = "false"
 os.environ["API_KEY"] = "test-key-123"
 os.environ["DATABASE_URL"] = "sqlite://"   # in-memory, overridden per-fixture
 os.environ["MIN_SIMILARITY"] = "0.0"       # allow all similarities in tests

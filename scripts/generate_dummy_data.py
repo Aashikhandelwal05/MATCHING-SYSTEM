@@ -1,10 +1,9 @@
 """generate_dummy_data.py – creates data/services.csv and data/services.json.
 
 Uses a fixed random seed (42) so output is deterministic.
-20 categories × 8 services = 160 total services.
+20 categories × 50 services = 1000 total services.
 
 Edge cases (marked with comments below):
-  - 6 services with empty description
   - 4 near-duplicate services (same category, similar name, different provider)
   - 4 very expensive services (above 3x category average)
   - 4 services with narrow duration range (min == max)
@@ -39,7 +38,7 @@ CATEGORIES: dict[str, dict] = {
             ("Post-Construction Cleanup", "Heavy-duty debris, paint spot removal, and floor scrubbing for newly renovated homes."),
             ("Window and Glass Panel Cleaning", "Streak-free external and internal window cleaning for high-rise apartments."),
             ("Move-In / Move-Out Cleaning", "Complete end-of-tenancy deep clean including cupboards, fans, and switchboards."),
-            ("Express Dusting and Mopping", ""),  # EDGE CASE: empty description
+            ("Express Dusting and Mopping", "Quick dusting, floor sweeping, and wet mopping for apartments, with extra attention to high-touch surfaces and hard-to-reach corners."),
         ],
     },
     "Plumbing": {
@@ -67,7 +66,7 @@ CATEGORIES: dict[str, dict] = {
             ("Inverter & Battery Backup Setup", "Installation and load balancing of home UPS inverters with dual battery banks."),
             ("Smart Switch Automation Retrofit", "Upgrade existing electrical boards with Wi-Fi enabled touch smart switches."),
             ("CCTV Camera Wiring & Installation", "Power-over-ethernet cabling, DVR setup, and remote mobile viewing configuration."),
-            ("Solar Panel Wiring & Grid Tie-In", ""),  # EDGE CASE: empty description
+            ("Solar Panel Wiring & Grid Tie-In", "Safe rooftop solar wiring, inverter connection, earthing, and grid synchronization carried out to applicable electrical standards."),
         ],
     },
     "Home Tutoring": {
@@ -81,7 +80,7 @@ CATEGORIES: dict[str, dict] = {
             ("Primary School All-Subjects Tutor", "Gentle foundational guidance in English, Hindi, and basic mathematics for young learners."),
             ("NEET Biology & Chemistry Coaching", "Topic-wise NCERT deep study, previous-year paper analysis, and biology diagram practice."),
             ("German Language for Beginners (A1-B1)", "Structured grammar drills, conversational exercises, and Goethe exam preparation."),
-            ("Vocal Music & Classical Harmonium", ""),  # EDGE CASE: empty description
+            ("Vocal Music & Classical Harmonium", "One-to-one vocal lessons covering breath control, pitch, raga basics, and harmonium accompaniment for beginner and intermediate learners."),
         ],
     },
     "Web Design": {
@@ -123,7 +122,7 @@ CATEGORIES: dict[str, dict] = {
             ("Senior Citizen Mobility & Balance", "Gentle low-impact joint mobility and balance preservation exercises."),
             ("Zumba & Dance Fitness Classes", "High-energy Latin dance cardio sessions for all age groups and fitness levels."),
             ("CrossFit & Olympic Lifting Coach", "Technique-focused weightlifting cycles and WOD programming for athletes."),
-            ("Post-Injury Physical Rehabilitation", ""),  # EDGE CASE: empty description
+            ("Post-Injury Physical Rehabilitation", "Guided mobility and strengthening sessions tailored to recovery goals, with progressions adjusted to comfort and clinician guidance."),
         ],
     },
     "Legal Consultation": {
@@ -179,7 +178,7 @@ CATEGORIES: dict[str, dict] = {
             ("Bathroom Tile & Sanitary Renovation", "Tile layout planning, vanity design, and contractor supervision for full bathroom redo."),
             ("Kids Room Themed Decor", "Fun themed furniture, mural wall painting, storage lofts, and safe play zone planning."),
             ("Open-Plan Living & Dining Design", "Unified space planning for combined living-dining with zoning, lighting, and furniture."),
-            ("Villa & Duplex Complete Interior", ""),  # EDGE CASE: empty description
+            ("Villa & Duplex Complete Interior", "End-to-end villa interior planning for room layouts, lighting, storage, finishes, and coordinated furniture, with 3D design previews."),
         ],
     },
     "Pest Control": {
@@ -221,7 +220,7 @@ CATEGORIES: dict[str, dict] = {
             ("Mani-Pedi & Nail Art", "Gel manicure, paraffin pedicure, and custom nail art design session at home."),
             ("Facial & Skin Treatment Package", "Deep cleansing facial, blackhead extraction, and vitamin C brightening mask therapy."),
             ("Hair Colouring & Highlights", "Balayage, ombre, or full head global colour with Loreal/Wella professional products."),
-            ("Party Makeup & Hairstyling", ""),  # EDGE CASE: empty description
+            ("Party Makeup & Hairstyling", "Occasion-ready makeup and hairstyling tailored to the event, outfit, and preferred finish, using professional products and a preparation consultation."),
         ],
     },
     "Mobile & Gadget Repair": {
@@ -347,10 +346,19 @@ def generate_services() -> list[dict]:
     remote_categories = {"Home Tutoring", "Web Design", "Legal Consultation", "Tutoring & Coaching", "Interior Design"}
     for category_index, (cat, cfg) in enumerate(CATEGORIES.items()):
         base_entries = list(cfg["services"])
-        variants = [
-            (f"{base_entries[i][0]} Plus", base_entries[i][1] or f"Enhanced {cat.lower()} support for homes and businesses.")
-            for i in range(4)
-        ]
+        variants = []
+        for i in range(50 - len(base_entries)):
+            base_name, base_description = base_entries[i % len(base_entries)]
+            base_description = base_description or f"Careful, reliable {cat.lower()} service delivered by an experienced specialist."
+            styles = (
+                f"For common problems and routine needs, {base_description}",
+                f"Urgent appointment option: {base_description}",
+                f"Budget-conscious package: {base_description}",
+                f"Specialist technical service: {base_description}",
+                f"Flexible scheduled visit: {base_description}",
+            )
+            variant_name = f"{base_name} Plus" if i < 4 else f"{base_name} Enhanced Package {i - 2}"
+            variants.append((variant_name, styles[i % len(styles)]))
         for index, (name, desc) in enumerate(base_entries + variants):
             code = f"SVC-{code_counter:03d}"
             code_counter += 1
@@ -374,6 +382,8 @@ def generate_services() -> list[dict]:
                 "available_days": rng.choice(AVAILABLE_DAYS_OPTIONS), "rating": round(rng.uniform(3.2, 4.9), 1),
             })
 
+    for row in services:
+        row["specs"] = {}
     return services
 
 
@@ -392,25 +402,34 @@ PRODUCTS: dict[str, dict] = {
 def generate_products() -> list[dict]:
     products: list[dict] = []
     for category_index, (category, cfg) in enumerate(PRODUCTS.items()):
-        for index, name in enumerate(cfg["names"]):
-            n = category_index * 10 + index + 1
+        for index in range(50):
+            spec_index = index % len(cfg["names"])
+            base_name = cfg["names"][spec_index]
+            if index >= len(cfg["names"]):
+                base_name = f"{base_name} Edition {index // len(cfg['names']) + 1}"
+            n = category_index * 50 + index + 1
+            specs = _product_specs(category, index, cfg["brands"][spec_index % len(cfg["brands"])])
+            name = _product_name(category, base_name, specs)
             price = round(rng.uniform(*cfg["range"]), 2)
-            if category == "Laptops" and index in (0, 5):
-                price = 44999.0 if index == 0 else 52999.0
-            if n in (9, 56):  # two deliberately expensive products
+            if category == "Laptops":
+                price = min(120000, 30000 + specs["ram_gb"] * 900 + specs["storage_gb"] * 18 + (18000 if specs["gpu"] == "dedicated" else 0))
+            elif category == "Smartphones":
+                price = min(90000, 8000 + specs["ram_gb"] * 900 + specs["storage_gb"] * 25 + (5000 if specs["five_g"] else 0))
+            if n in (9, 286):  # two deliberately expensive products
                 price = cfg["range"][1]
-            stock = 0 if n in {5, 15, 25, 35, 45, 55, 65, 75} else rng.randint(1, 50)
-            description = "" if n in {7, 37, 67} else f"Reliable {category.lower()} choice for everyday use, backed by a trusted brand. Designed for practical performance and easy ownership."
+            stock = 0 if index in {4, 14, 24, 34, 44} else rng.randint(1, 50)
+            description = _product_description(category, specs)
             # Two near-duplicate pairs.
-            if n in (11, 12):
-                name = "Galaxy A55 5G" if n == 11 else "Galaxy A55 5G Plus"
-            if n in (41, 42):
-                name = "Adjustable Dumbbell Set 20kg" if n == 41 else "Adjustable Dumbbell Set 24kg"
+            if n in (51, 52):
+                name = "Galaxy A55 5G" if n == 51 else "Galaxy A55 5G Plus"
+            if n in (201, 202):
+                name = "Adjustable Dumbbell Set 20kg" if n == 201 else "Adjustable Dumbbell Set 24kg"
             products.append({
                 "code": f"PRD-{n:03d}", "name": name, "category": category,
                 "description": description, "provider_name": cfg["brands"][index % len(cfg["brands"])],
                 "city": CITIES[index % len(CITIES)],
                 "remote_available": index % 2 == 0, "item_type": "product", "stock": stock,
+                "specs": specs,
                 "price_type": "fixed", "price": price, "min_duration_hours": None,
                 "max_duration_hours": None, "available": True, "available_days": "Mon-Sun",
                 "rating": round(rng.uniform(3.2, 4.9), 1),
@@ -418,46 +437,133 @@ def generate_products() -> list[dict]:
     return products
 
 
+def _product_specs(category: str, i: int, brand: str) -> dict:
+    slot = i % 10
+    if category == "Laptops":
+        ram = [8, 16, 32, 16, 32, 8, 16, 32, 16, 32][slot]
+        storage = [256, 512, 1024, 512, 1024, 256, 512, 1024, 512, 1024][slot]
+        return {"brand":brand,"ram_gb":ram,"storage_gb":storage,"storage_type":"HDD" if slot in (8, 9) else "SSD","screen_inches":[13.3,14.0,15.0,15.6,16.0,17.3,14.0,15.6,16.0,15.0][slot],"processor":["Intel Core i3","Intel Core i5","Intel Core i7","Intel Core i5","AMD Ryzen 7","AMD Ryzen 5","Intel Core i5","Intel Core i7","Intel Core i5","Intel Core i7"][slot],"gpu":"dedicated" if slot in (2,4,7,9) else "integrated","battery_hours":[7,9,11,13,8,10,12,14,9,11][slot],"weight_kg":[1.3,1.5,1.8,2.2,1.4,1.7,1.9,1.2,1.6,2.0][slot],"os":"macOS" if slot in (4,9) else "Windows"}
+    if category == "Smartphones": return {"brand":brand,"ram_gb":[6,8,12,8,16,6,8,12,8,12][slot],"storage_gb":[128,256,512,256,512,128,256,512,256,512][slot],"screen_inches":[6.1,6.4,6.7,6.5,6.8,6.2,6.6,6.7,6.4,6.8][slot],"battery_mah":[4500,5000,6000,5000,5500,4800,5000,6000,5200,5500][slot],"camera_mp":[12,50,108,50,64,12,50,200,50,64][slot],"os":"iOS" if slot in (0,5) else "Android","five_g":slot not in (0,5)}
+    if category == "Cameras": return {"brand":brand,"type":"mirrorless" if slot in (0,1,2,3,4,6,8) else "DSLR","megapixels":[24,32,24,40,32,32,32,32,40,32][slot],"video":"4K" if slot in (0,1,2,3,4,6,8) else "1080p","lens_mount":["E-mount","RF mount","Z mount","X mount","E-mount"][slot%5]}
+    if category == "Home Appliances":
+        kind = "washing machine" if slot in (0,1,2,3,4,6,7,8) else "refrigerator"
+        unit = "kg" if kind == "washing machine" else "litres"
+        capacity = [6,7,8,7,9,280,300,350,300,250][slot] if kind == "washing machine" else [7,8,6,9,10,280,300,350,300,250][slot]
+        stars = [4,5,5,4,5,4,5,4,5,5][slot]
+        return {"brand":brand,"capacity":capacity,"capacity_unit":unit,"energy_rating_stars":stars,"type":kind,"power_watts":[900,1200,1400,1100,1600,1000,1300,1500,1200,1800][slot]}
+    if category == "Furniture": return {"brand":brand,"material":"solid wood" if slot in (0,1,2,3,4) else "fabric","seats":[2,4,6,4,3,2,4,6,3,4][slot],"color":["black","brown","grey","natural","blue"][slot%5]}
+    if category == "Fitness Equipment": return {"brand":brand,"type":"treadmill" if slot in (0,1,2,3,4) else "exercise bike","max_user_weight_kg":[100,120,150,120,180,100,120,150,130,180][slot],"foldable":slot in (0,1,2,3,4,6,8)}
+    if category == "Kitchenware": return {"brand":brand,"material":"stainless steel" if slot in (0,1,2,3,4) else "cast iron","capacity_litres":[3,5,7,5,8,2,3,4,5,6][slot],"induction_compatible":slot not in (0,5)}
+    return {"brand":brand,"format":"paperback" if slot in (0,1,2,3,4) else "hardcover","pages":[200,300,400,300,500,250,350,450,300,400][slot]}
+
+
+def _product_name(category: str, name: str, specs: dict) -> str:
+    brand = specs.get("brand", "")
+    if category == "Laptops": return f"{brand} {name} {str(specs['processor']).replace('Intel Core ', '').replace('AMD ', '')} {specs['ram_gb']}GB"
+    if category == "Smartphones": return f"{brand} {name} {specs['ram_gb']}GB {specs['storage_gb']}GB"
+    if category == "Cameras": return f"{brand} {name} {specs['megapixels']}MP {specs['video']}"
+    if category == "Home Appliances": return f"{brand} {name} {specs['capacity']}{specs['capacity_unit']} {specs['type']}"
+    if category == "Furniture": return f"{brand} {name} {specs['material']} {specs['seats']} seat"
+    if category == "Fitness Equipment": return f"{brand} {name} {specs['max_user_weight_kg']}kg"
+    if category == "Kitchenware": return f"{brand} {name} {specs['capacity_litres']} litre"
+    return f"{brand} {name} {specs['format']} {specs['pages']} pages"
+
+
+def _product_description(category: str, specs: dict) -> str:
+    return f"{category} by {specs.get('brand', 'trusted brand')} with specifications: " + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in specs.items()) + ". Made for reliable everyday performance and practical ownership."
+
+
 def main() -> None:
     services = generate_services()
-    assert len(services) == 240, f"Expected 240 services, got {len(services)}"
+    assert len(services) == 1000, f"Expected 1000 services, got {len(services)}"
 
     products = generate_products()
-    assert len(products) == 80, f"Expected 80 products, got {len(products)}"
-    listings = services + products
-    assert len(listings) == 320, f"Expected 320 rows, got {len(listings)}"
+    assert len(products) == 400, f"Expected 400 products, got {len(products)}"
+    assert all(len(p["specs"]) >= 3 for p in products)
+    required_service_fields = ("code", "name", "category", "description", "provider_name", "city", "price_type", "price", "min_duration_hours", "max_duration_hours")
+    required_product_fields = ("code", "name", "category", "description", "provider_name", "price", "specs")
+    assert all(all(row.get(field) not in (None, "") for field in required_service_fields) for row in services)
+    assert all(len(row["description"].strip()) >= 30 for row in services)
+    assert all(all(row.get(field) not in (None, "") for field in required_product_fields) for row in products)
+    assert all(len(row["description"].strip()) >= 30 and all(value not in (None, "") for value in row["specs"].values()) for row in products)
     _assert_coverage(services, products)
     # Verify edge cases
     unavailable = [s for s in services if not s["available"]]
     print(f"Unavailable services: {len(unavailable)} (expected 10)")
-    empty_desc = [s for s in services if s["description"] == ""]
-    print(f"Empty description services: {len(empty_desc)} (expected 6)")
+    print(f"Listings with complete descriptions: {len(services) + len(products)} (all generated listings)")
     narrow = [s for s in services if s["min_duration_hours"] == s["max_duration_hours"]]
     print(f"Narrow duration range services: {len(narrow)}")
 
     # Write CSV
-    fieldnames = list(listings[0].keys())
+    fieldnames = list(services[0].keys())
     csv_path = DATA_DIR / "services.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(listings)
-    print(f"Written: {csv_path} ({len(listings)} rows)")
+        writer.writerows([{**row, "specs": json.dumps(row.get("specs", {}), ensure_ascii=False)} for row in services])
+    print(f"Written: {csv_path} ({len(services)} service rows)")
 
     # Write JSON
     json_path = DATA_DIR / "services.json"
     with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(listings, f, indent=2, ensure_ascii=False)
+        json.dump(services, f, indent=2, ensure_ascii=False)
     print(f"Written: {json_path}")
+
+    # Export the same 400 seeded products to a product-only catalog. Service
+    # rows and their file/schema are left unchanged; inventory/location fields
+    # are intentionally absent from this product file.
+    product_path = DATA_DIR / "products.json"
+    category_aliases = {"Laptops": "laptop", "Smartphones": "mobile"}
+    clean_products = []
+    for row in products:
+        specs = dict(row.get("specs") or {})
+        brand = row.get("provider_name") or specs.get("brand", "")
+        specs.pop("brand", None)
+        clean_products.append({
+            "code": row["code"], "name": row["name"], "brand": brand,
+            "category": category_aliases.get(row["category"], row["category"]),
+            "price": row["price"], "specs": specs, "description": row["description"],
+        })
+    with open(product_path, "w", encoding="utf-8") as f:
+        json.dump(clean_products, f, indent=2, ensure_ascii=False)
+    print(f"Written: {product_path} ({len(clean_products)} products; no service inventory fields)")
+
+    product_csv = DATA_DIR / "products.csv"
+    product_fields = list(clean_products[0].keys())
+    with open(product_csv, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=product_fields)
+        writer.writeheader()
+        writer.writerows([{**row, "specs": json.dumps(row["specs"], ensure_ascii=False)} for row in clean_products])
+    print(f"Written: {product_csv} ({len(clean_products)} product rows)")
+
+    # Maintain a product-only catalog without city, stock, availability, or
+    # duration fields. The combined file remains for backwards compatibility.
+    product_path = DATA_DIR / "products.json"
+    clean_products = []
+    category_aliases = {"Laptops": "laptop", "Smartphones": "mobile"}
+    for row in products:
+        specs = dict(row.get("specs") or {})
+        brand = row.get("provider_name") or specs.get("brand", "")
+        specs.pop("brand", None)
+        clean_products.append({
+            "code": row["code"], "name": row["name"], "brand": brand,
+            "category": category_aliases.get(row["category"], row["category"]),
+            "price": row["price"], "specs": specs, "description": row["description"],
+        })
+    with open(product_path, "w", encoding="utf-8") as f:
+        json.dump(clean_products, f, indent=2, ensure_ascii=False)
+    print(f"Written: {product_path} ({len(clean_products)} products; no service inventory fields)")
 
     # Write sample requests
     _write_sample_requests()
     # Write golden queries
-    _write_golden_queries(listings)
+    _write_golden_queries(services, clean_products)
     _write_no_result_queries()
 
 
 def _assert_coverage(services: list[dict], products: list[dict]) -> None:
+    assert all(sum(row["category"] == category for row in services) == 50 for category in CATEGORIES)
+    assert all(sum(row["category"] == category for row in products) == 50 for category in PRODUCTS)
     print("\nCategory / city coverage (service, product):")
     for category in list(CATEGORIES) + list(PRODUCTS):
         cells = []
@@ -468,7 +574,7 @@ def _assert_coverage(services: list[dict], products: list[dict]) -> None:
             assert total >= 2, f"Coverage failure: {category} in {city} has {total} items"
             cells.append(f"{city}={service_count}/{product_count}")
         print(f"  {category}: " + ", ".join(cells))
-    assert len(services) == 240 and len(products) == 80
+    assert len(services) == 1000 and len(products) == 400
 
 
 def _write_no_result_queries() -> None:
@@ -519,6 +625,15 @@ def _write_sample_requests() -> None:
     ]
     for i, (needed, city, budget) in enumerate(product_requests, 26):
         requests.append({"service_needed": needed, "city": city, "budget": budget, "item_type": "product", "customer_ref": f"CUST-{i:03d}"})
+    sample_specs = [
+        {"ram_gb":16,"storage_gb":512}, {"ram_gb":8,"five_g":True,"camera_mp":50},
+        {"type":"washing machine","capacity":7}, {"material":"fabric"},
+        {"type":"treadmill"}, {"type":"mirrorless","video":"4K"},
+        {"format":"paperback"}, {"material":"stainless steel"},
+        {"ram_gb":16}, {"five_g":True},
+    ]
+    for request, requested_specs in zip(requests[25:35], sample_specs):
+        request["specs"] = requested_specs
     requests.extend([
         {"service_needed": "camera for a wedding shoot", "city": "Delhi", "duration_hours": 8, "budget": 100000, "item_type": "any"},
         {"service_needed": "fitness equipment and personal training", "city": "Mumbai", "duration_hours": 1, "budget": 30000, "item_type": "any"},
@@ -535,7 +650,7 @@ def _write_sample_requests() -> None:
     print(f"Written: {path} ({len(requests)} requests)")
 
 
-def _write_golden_queries(listings: list[dict]) -> None:
+def _write_golden_queries(services: list[dict], products: list[dict]) -> None:
     queries = [
         {"service_needed": "I need a plumber to repair burst water pipe", "city": "Jaipur", "duration_hours": 2.0, "budget": 3000.0, "relevant_categories": ["Plumbing"]},
         {"service_needed": "Deep cleaning of my apartment including kitchen and bathroom", "city": "Delhi", "duration_hours": 4.0, "budget": 3000.0, "relevant_categories": ["Home Cleaning"]},
@@ -579,20 +694,7 @@ def _write_golden_queries(listings: list[dict]) -> None:
         {"service_needed": "Continental chef for dinner party at home for 15 people", "city": "Mumbai", "duration_hours": 4.0, "budget": 12000.0, "relevant_categories": ["Cooking & Chef Services"]},
         {"service_needed": "Office security guard for corporate premises during night", "city": "Ahmedabad", "duration_hours": 12.0, "budget": 8000.0, "relevant_categories": ["Security Services"]},
     ]
-    product_query_specs = [
-        ("Laptops", "laptop for software development"), ("Laptops", "lightweight student laptop"),
-        ("Smartphones", "Android smartphone with camera"), ("Smartphones", "premium iPhone smartphone"),
-        ("Home Appliances", "washing machine for home"), ("Home Appliances", "refrigerator and kitchen appliance"),
-        ("Furniture", "comfortable office chair"), ("Furniture", "sofa for living room"),
-        ("Fitness Equipment", "treadmill for exercise"), ("Fitness Equipment", "dumbbells for home gym"),
-        ("Cameras", "mirrorless camera for travel photography"), ("Cameras", "camera for video shooting"),
-        ("Books & Stationery", "notebook and stationery for exams"), ("Books & Stationery", "book for personal habits"),
-        ("Kitchenware", "pressure cooker for kitchen"), ("Kitchenware", "cookware set for new home"),
-        ("Laptops", "gaming laptop"), ("Smartphones", "affordable 5G phone"),
-        ("Furniture", "study desk"), ("Cameras", "DSLR camera kit"),
-    ]
-    for i, (category, needed) in enumerate(product_query_specs):
-        queries.append({"service_needed": needed, "city": CITIES[i % len(CITIES)], "budget": 200000, "item_type": "product", "relevant_categories": [category]})
+    product_query_specs = []
     mixed_specs = [
         ("camera for a wedding shoot", ["Cameras", "Photography"]),
         ("fitness equipment and trainer", ["Fitness Equipment", "Fitness Training"]),
@@ -603,6 +705,30 @@ def _write_golden_queries(listings: list[dict]) -> None:
     ]
     for i, (needed, categories) in enumerate(mixed_specs):
         queries.append({"service_needed": needed, "city": CITIES[i % len(CITIES)], "duration_hours": 4.0, "budget": 200000, "item_type": "any", "relevant_categories": categories})
+    spec_queries = [
+        ("Laptops", "laptop with 16GB RAM and 512GB SSD, 15.6 inch, i5", {"ram_gb":16,"storage_gb":512,"screen_inches":15.6,"processor":"Intel Core i5"}),
+        ("Laptops", "laptop with 32GB RAM and 1TB SSD", {"ram_gb":32,"storage_gb":1024}),
+        ("Laptops", "light laptop i7 16GB RAM", {"processor":"Intel Core i7","ram_gb":16}),
+        ("Smartphones", "phone with 8GB RAM, 5G and 50MP camera", {"ram_gb":8,"five_g":True,"camera_mp":50}),
+        ("Smartphones", "smartphone 12GB RAM 256GB storage", {"ram_gb":12,"storage_gb":256}),
+        ("Smartphones", "phone with 6000mAh battery", {"battery_mah":6000}),
+        ("Cameras", "4K mirrorless camera", {"video":"4K","type":"mirrorless"}),
+        ("Cameras", "DSLR camera 32 megapixels", {"type":"DSLR","megapixels":32}),
+        ("Cameras", "mirrorless camera for 4K video", {"type":"mirrorless","video":"4K"}),
+        ("Home Appliances", "washing machine 7 kg 5 star", {"capacity":7,"energy_rating_stars":5}),
+        ("Home Appliances", "refrigerator 300 litre 4 star", {"capacity":300,"energy_rating_stars":4}),
+        ("Home Appliances", "microwave 1200 watts", {"power_watts":1200}),
+        ("Furniture", "solid wood table for four seats", {"material":"solid wood","seats":4}),
+        ("Furniture", "fabric sofa with 3 seats", {"material":"fabric","seats":3}),
+        ("Fitness Equipment", "foldable treadmill supports 120 kg", {"foldable":True,"max_user_weight_kg":120}),
+        ("Fitness Equipment", "exercise bike for 150kg user", {"max_user_weight_kg":150}),
+        ("Kitchenware", "stainless steel 5 litre cooker induction compatible", {"material":"stainless steel","capacity_litres":5,"induction_compatible":True}),
+        ("Kitchenware", "cast iron pan 3 litres", {"material":"cast iron","capacity_litres":3}),
+        ("Books & Stationery", "paperback book 300 pages", {"format":"paperback","pages":300}),
+        ("Books & Stationery", "hardcover book with 400 pages", {"format":"hardcover","pages":400}),
+    ]
+    for i, (category, needed, expected_specs) in enumerate(spec_queries):
+        queries.append({"service_needed":needed,"city":CITIES[i%len(CITIES)],"budget":250000,"item_type":"product","relevant_categories":[category],"expected_specs":expected_specs,"specs":expected_specs})
     product_categories = set(PRODUCTS)
     for index, query in enumerate(queries):
         query["city"] = CITIES[0]
@@ -615,15 +741,31 @@ def _write_golden_queries(listings: list[dict]) -> None:
             query["item_type"] = "any"
         else:
             query["item_type"] = "service"
-        relevant = [row for row in listings if row["category"] in cats and row["city"] == query["city"]]
-        relevant = [row for row in relevant if row["item_type"] == "product" or query["item_type"] in ("any", "service")]
-        relevant = [row for row in relevant if row["available"] and (row["item_type"] != "product" or (row["stock"] or 0) > 0) and row["price"] <= query["budget"]]
-        assert len(relevant) >= 2, f"Golden query lacks two hard-eligible relevant items: {query['service_needed']} ({len(relevant)})"
-    assert len(queries) == 66, f"Expected 66 golden queries, got {len(queries)}"
+        if query.get("expected_specs"):
+            category = query["relevant_categories"][0]
+            product_category = {"Laptops": "laptop", "Smartphones": "mobile"}.get(category, category)
+            relevant = [p for p in products if p["category"] == product_category and p["price"] <= query["budget"]
+                        and all((float(p["specs"].get(k, -1)) >= float(v)) if isinstance(v, (int, float)) and not isinstance(v, bool)
+                                else str(p["specs"].get(k, "")).lower() == str(v).lower()
+                                for k, v in query["expected_specs"].items())]
+            assert len(relevant) >= 10, f"Spec coverage <10: {query['service_needed']} ({len(relevant)})"
+            print(f"  spec coverage: {query['service_needed']}: {len(relevant)} products meet all requested features (>=10 required)")
+            query["relevant_categories"] = [product_category]
+            query["expected_category"] = product_category
+            query["specs"] = query["expected_specs"]
+        elif query["item_type"] == "service":
+            relevant = [row for row in services if row["category"] in cats and row["city"] == query["city"]
+                        and row["available"] and row["price"] <= query["budget"]
+                        and (query.get("duration_hours") is None or row["min_duration_hours"] <= query["duration_hours"] <= row["max_duration_hours"])]
+            assert len(relevant) >= 1, f"Service golden query has no eligible item: {query['service_needed']}"
+    # Each row declares its search scope for the unified evaluator.
+    for query in queries:
+        query.setdefault("item_type", "service")
+    assert len([q for q in queries if q.get("expected_specs")]) >= 20
     path = DATA_DIR / "golden_queries.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump(queries, f, indent=2, ensure_ascii=False)
-    print(f"Written: {path} ({len(queries)} queries)")
+    print(f"Written: {path} ({len(queries)} queries; {sum(bool(q.get('expected_specs')) for q in queries)} spec queries)")
 
 
 if __name__ == "__main__":

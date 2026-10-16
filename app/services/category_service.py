@@ -6,6 +6,7 @@ from collections import defaultdict
 import numpy as np
 
 from app.models import Service
+from app.product_models import Product
 from app.services.embedding import EmbeddingBackend
 
 MIN_CATEGORY_SIMILARITY = 0.25
@@ -29,10 +30,18 @@ class CategoryIndex:
         return vector / norm if norm else vector
 
     @classmethod
-    def build(cls, items: list[Service], backend: EmbeddingBackend) -> "CategoryIndex":
+    def build(
+        cls, items: list[Service], backend: EmbeddingBackend,
+        products: list[Product] | None = None,
+    ) -> "CategoryIndex":
         names: dict[tuple[str, str], list[str]] = defaultdict(list)
         for item in items:
-            names[(item.item_type, item.category)].append(item.name)
+            # Product rows are no longer stored in the services table; legacy
+            # product rows are ignored here and removed during the data reset.
+            if item.item_type == "service":
+                names[("service", item.category)].append(item.name)
+        for product in products or []:
+            names[("product", product.category)].append(product.name)
         keys = list(names)
         if not keys:
             return cls()

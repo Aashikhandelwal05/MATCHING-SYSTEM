@@ -400,206 +400,6 @@
     "item_type": "service"
   },
   {
-    "service_needed": "laptop for software development",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Laptops"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "lightweight student laptop",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Laptops"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "Android smartphone with camera",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Smartphones"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "premium iPhone smartphone",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Smartphones"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "washing machine for home",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Home Appliances"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "refrigerator and kitchen appliance",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Home Appliances"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "comfortable office chair",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Furniture"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "sofa for living room",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Furniture"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "treadmill for exercise",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Fitness Equipment"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "dumbbells for home gym",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Fitness Equipment"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "mirrorless camera for travel photography",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Cameras"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "camera for video shooting",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Cameras"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "notebook and stationery for exams",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Books & Stationery"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "book for personal habits",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Books & Stationery"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "pressure cooker for kitchen",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Kitchenware"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "cookware set for new home",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Kitchenware"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "gaming laptop",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Laptops"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "affordable 5G phone",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Smartphones"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "study desk",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Furniture"
-    ],
-    "duration_hours": null
-  },
-  {
-    "service_needed": "DSLR camera kit",
-    "city": "Jaipur",
-    "budget": 250000.0,
-    "item_type": "product",
-    "relevant_categories": [
-      "Cameras"
-    ],
-    "duration_hours": null
-  },
-  {
     "service_needed": "camera for a wedding shoot",
     "city": "Jaipur",
     "duration_hours": null,
@@ -664,5 +464,387 @@
       "Smartphones",
       "Mobile & Gadget Repair"
     ]
+  },
+  {
+    "service_needed": "laptop with 16GB RAM and 512GB SSD, 15.6 inch, i5",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "laptop"
+    ],
+    "expected_specs": {
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "screen_inches": 15.6,
+      "processor": "Intel Core i5"
+    },
+    "specs": {
+      "ram_gb": 16,
+      "storage_gb": 512,
+      "screen_inches": 15.6,
+      "processor": "Intel Core i5"
+    },
+    "duration_hours": null,
+    "expected_category": "laptop"
+  },
+  {
+    "service_needed": "laptop with 32GB RAM and 1TB SSD",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "laptop"
+    ],
+    "expected_specs": {
+      "ram_gb": 32,
+      "storage_gb": 1024
+    },
+    "specs": {
+      "ram_gb": 32,
+      "storage_gb": 1024
+    },
+    "duration_hours": null,
+    "expected_category": "laptop"
+  },
+  {
+    "service_needed": "light laptop i7 16GB RAM",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "laptop"
+    ],
+    "expected_specs": {
+      "processor": "Intel Core i7",
+      "ram_gb": 16
+    },
+    "specs": {
+      "processor": "Intel Core i7",
+      "ram_gb": 16
+    },
+    "duration_hours": null,
+    "expected_category": "laptop"
+  },
+  {
+    "service_needed": "phone with 8GB RAM, 5G and 50MP camera",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "mobile"
+    ],
+    "expected_specs": {
+      "ram_gb": 8,
+      "five_g": true,
+      "camera_mp": 50
+    },
+    "specs": {
+      "ram_gb": 8,
+      "five_g": true,
+      "camera_mp": 50
+    },
+    "duration_hours": null,
+    "expected_category": "mobile"
+  },
+  {
+    "service_needed": "smartphone 12GB RAM 256GB storage",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "mobile"
+    ],
+    "expected_specs": {
+      "ram_gb": 12,
+      "storage_gb": 256
+    },
+    "specs": {
+      "ram_gb": 12,
+      "storage_gb": 256
+    },
+    "duration_hours": null,
+    "expected_category": "mobile"
+  },
+  {
+    "service_needed": "phone with 6000mAh battery",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "mobile"
+    ],
+    "expected_specs": {
+      "battery_mah": 6000
+    },
+    "specs": {
+      "battery_mah": 6000
+    },
+    "duration_hours": null,
+    "expected_category": "mobile"
+  },
+  {
+    "service_needed": "4K mirrorless camera",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "expected_specs": {
+      "video": "4K",
+      "type": "mirrorless"
+    },
+    "specs": {
+      "video": "4K",
+      "type": "mirrorless"
+    },
+    "duration_hours": null,
+    "expected_category": "Cameras"
+  },
+  {
+    "service_needed": "DSLR camera 32 megapixels",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "expected_specs": {
+      "type": "DSLR",
+      "megapixels": 32
+    },
+    "specs": {
+      "type": "DSLR",
+      "megapixels": 32
+    },
+    "duration_hours": null,
+    "expected_category": "Cameras"
+  },
+  {
+    "service_needed": "mirrorless camera for 4K video",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Cameras"
+    ],
+    "expected_specs": {
+      "type": "mirrorless",
+      "video": "4K"
+    },
+    "specs": {
+      "type": "mirrorless",
+      "video": "4K"
+    },
+    "duration_hours": null,
+    "expected_category": "Cameras"
+  },
+  {
+    "service_needed": "washing machine 7 kg 5 star",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Home Appliances"
+    ],
+    "expected_specs": {
+      "capacity": 7,
+      "energy_rating_stars": 5
+    },
+    "specs": {
+      "capacity": 7,
+      "energy_rating_stars": 5
+    },
+    "duration_hours": null,
+    "expected_category": "Home Appliances"
+  },
+  {
+    "service_needed": "refrigerator 300 litre 4 star",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Home Appliances"
+    ],
+    "expected_specs": {
+      "capacity": 300,
+      "energy_rating_stars": 4
+    },
+    "specs": {
+      "capacity": 300,
+      "energy_rating_stars": 4
+    },
+    "duration_hours": null,
+    "expected_category": "Home Appliances"
+  },
+  {
+    "service_needed": "microwave 1200 watts",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Home Appliances"
+    ],
+    "expected_specs": {
+      "power_watts": 1200
+    },
+    "specs": {
+      "power_watts": 1200
+    },
+    "duration_hours": null,
+    "expected_category": "Home Appliances"
+  },
+  {
+    "service_needed": "solid wood table for four seats",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Furniture"
+    ],
+    "expected_specs": {
+      "material": "solid wood",
+      "seats": 4
+    },
+    "specs": {
+      "material": "solid wood",
+      "seats": 4
+    },
+    "duration_hours": null,
+    "expected_category": "Furniture"
+  },
+  {
+    "service_needed": "fabric sofa with 3 seats",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Furniture"
+    ],
+    "expected_specs": {
+      "material": "fabric",
+      "seats": 3
+    },
+    "specs": {
+      "material": "fabric",
+      "seats": 3
+    },
+    "duration_hours": null,
+    "expected_category": "Furniture"
+  },
+  {
+    "service_needed": "foldable treadmill supports 120 kg",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Fitness Equipment"
+    ],
+    "expected_specs": {
+      "foldable": true,
+      "max_user_weight_kg": 120
+    },
+    "specs": {
+      "foldable": true,
+      "max_user_weight_kg": 120
+    },
+    "duration_hours": null,
+    "expected_category": "Fitness Equipment"
+  },
+  {
+    "service_needed": "exercise bike for 150kg user",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Fitness Equipment"
+    ],
+    "expected_specs": {
+      "max_user_weight_kg": 150
+    },
+    "specs": {
+      "max_user_weight_kg": 150
+    },
+    "duration_hours": null,
+    "expected_category": "Fitness Equipment"
+  },
+  {
+    "service_needed": "stainless steel 5 litre cooker induction compatible",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Kitchenware"
+    ],
+    "expected_specs": {
+      "material": "stainless steel",
+      "capacity_litres": 5,
+      "induction_compatible": true
+    },
+    "specs": {
+      "material": "stainless steel",
+      "capacity_litres": 5,
+      "induction_compatible": true
+    },
+    "duration_hours": null,
+    "expected_category": "Kitchenware"
+  },
+  {
+    "service_needed": "cast iron pan 3 litres",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Kitchenware"
+    ],
+    "expected_specs": {
+      "material": "cast iron",
+      "capacity_litres": 3
+    },
+    "specs": {
+      "material": "cast iron",
+      "capacity_litres": 3
+    },
+    "duration_hours": null,
+    "expected_category": "Kitchenware"
+  },
+  {
+    "service_needed": "paperback book 300 pages",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Books & Stationery"
+    ],
+    "expected_specs": {
+      "format": "paperback",
+      "pages": 300
+    },
+    "specs": {
+      "format": "paperback",
+      "pages": 300
+    },
+    "duration_hours": null,
+    "expected_category": "Books & Stationery"
+  },
+  {
+    "service_needed": "hardcover book with 400 pages",
+    "city": "Jaipur",
+    "budget": 250000.0,
+    "item_type": "product",
+    "relevant_categories": [
+      "Books & Stationery"
+    ],
+    "expected_specs": {
+      "format": "hardcover",
+      "pages": 400
+    },
+    "specs": {
+      "format": "hardcover",
+      "pages": 400
+    },
+    "duration_hours": null,
+    "expected_category": "Books & Stationery"
   }
 ]

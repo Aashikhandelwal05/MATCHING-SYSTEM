@@ -7,14 +7,16 @@ import json
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile, status
+from fastapi import APIRouter, Body, Depends, File, HTTPException, Request, Response, UploadFile, status
 from sqlmodel import Session, select
 
 from app.database import get_session
 from app.models import Service
+from app.product_models import Product
+from app.product_schemas import ProductCreate, ProductRead
 from app.schemas import BulkUploadError, BulkUploadResponse, ServiceCreate, ServiceRead
 from app.security import require_api_key
-from app.services.ingestion_service import ingest_service
+from app.services.ingestion_service import ingest_product, ingest_service
 
 logger = logging.getLogger(__name__)
 
@@ -24,14 +26,39 @@ _MAX_BYTES = 5 * 1024 * 1024   # 5 MB
 _MAX_ROWS = 1000
 
 
-@router.post("", response_model=ServiceRead, status_code=status.HTTP_201_CREATED)
-def create_service(body: ServiceCreate, request: Request, session: Session = Depends(get_session)) -> ServiceRead:
-    """Add a single service.  Returns 409 if the service code already exists."""
-    existing = session.exec(select(Service).where(Service.code == body.code)).first()
-    if existing:
-        raise HTTPException(status_code=409, detail=f"Service with code '{body.code}' already exists.")
+@router.post("", response_model=ServiceRead | ProductRead, status_code=status.HTTP_201_CREATED)
+def create_record(request: Request, body: dict = Body(...), session: Session = Depends(get_session)):
+    """Create a service or product in the corresponding separate table.
 
-    svc = ingest_service(body, session, request.app.state.vector_store, request.app.state.embedding_backend)
+    Product-shaped payloads are accepted on the same records endpoint. Sending
+    ``item_type: product`` is explicit; a product payload with ``brand``/``specs``
+    and no service-only fields is also recognized for compatibility.
+    """
+    is_product = body.get("item_type") == "product" or (
+        "provider_name" not in body and "city" not in body
+        and ("brand" in body or "specs" in body)
+    )
+    if is_product:
+        try:
+            product_body = ProductCreate.model_validate(body)
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=exc.errors() if hasattr(exc, "errors") else str(exc)) from exc
+        if session.exec(select(Product).where(Product.code == product_body.code)).first() or session.exec(
+            select(Service).where(Service.code == product_body.code)
+        ).first():
+            raise HTTPException(status_code=409, detail=f"Record with code '{product_body.code}' already exists.")
+        product = ingest_product(product_body, session, request.app.state.vector_store, request.app.state.embedding_backend)
+        return ProductRead.model_validate(product)
+
+    try:
+        service_body = ServiceCreate.model_validate(body)
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=exc.errors() if hasattr(exc, "errors") else str(exc)) from exc
+    if session.exec(select(Service).where(Service.code == service_body.code)).first() or session.exec(
+        select(Product).where(Product.code == service_body.code)
+    ).first():
+        raise HTTPException(status_code=409, detail=f"Record with code '{service_body.code}' already exists.")
+    svc = ingest_service(service_body, session, request.app.state.vector_store, request.app.state.embedding_backend)
     return ServiceRead.model_validate(svc)
 
 
@@ -89,19 +116,27 @@ def bulk_upload(request: Request, file: UploadFile = File(...), session: Session
         elif "stock" in row:
             row["stock"] = None
 
+        is_product = row.get("item_type") == "product"
         try:
-            body = ServiceCreate.model_validate(row)
-        except Exception as exc:
-            errors.append(BulkUploadError(row=idx, reason=str(exc)))
-            continue
-
-        existing = session.exec(select(Service).where(Service.code == body.code)).first()
-        if existing:
-            skipped += 1
-            continue
-
-        try:
-            ingest_service(body, session, request.app.state.vector_store, request.app.state.embedding_backend)
+            if is_product:
+                if isinstance(row.get("specs"), str):
+                    row["specs"] = json.loads(row["specs"] or "{}")
+                item = ProductCreate.model_validate(row)
+                duplicate = session.exec(select(Product).where(Product.code == item.code)).first() or session.exec(
+                    select(Service).where(Service.code == item.code)
+                ).first()
+            else:
+                item = ServiceCreate.model_validate(row)
+                duplicate = session.exec(select(Service).where(Service.code == item.code)).first() or session.exec(
+                    select(Product).where(Product.code == item.code)
+                ).first()
+            if duplicate:
+                skipped += 1
+                continue
+            if is_product:
+                ingest_product(item, session, request.app.state.vector_store, request.app.state.embedding_backend)
+            else:
+                ingest_service(item, session, request.app.state.vector_store, request.app.state.embedding_backend)
             inserted += 1
         except Exception as exc:
             errors.append(BulkUploadError(row=idx, reason=str(exc)))
