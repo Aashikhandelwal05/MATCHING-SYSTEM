@@ -271,55 +271,266 @@ Matching System/
 
 ---
 
-## 4. Development Log
+## 6. Examples
 
-### 08 Oct 2026 — Setup and core logic
+This section shows how to get the system running and make your first API calls.
 
-- Set up the project (configuration, database, API key security) and created the database tables.
-- Created sample data (60 services across 10 categories, with edge cases), 10 sample requests, 20 test queries and a seed script.
-- Added the pretrained `all-MiniLM-L6-v2` embedding model (no training) and a dummy option for offline tests.
-- Built the in-memory vector store, the filters (availability, city or remote, duration, budget, hidden services) and the weighted ranking with reasons.
+### 6.1 Quick Start
+
+**1. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**2. Create your `.env` file**
+
+```bash
+cp .env.example .env
+```
+
+Then open `.env` and set at minimum:
+
+```env
+API_KEY=mysecretkey
+DATABASE_URL=sqlite:///./matching_system.db
+EMBEDDING_MODEL=all-MiniLM-L6-v2
+```
+
+**3. Seed the database**
+
+```bash
+python scripts/seed_db.py
+```
+
+This generates dummy services and products, inserts them, and builds the in-memory vector store.
+
+**4. Start the server**
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API is now live at `http://localhost:8000`.
+Swagger UI is at `http://localhost:8000/docs`.
 
 ---
 
-### 09 Oct 2026 — APIs and tests
+### 6.2 Health Check
 
-- Built the APIs: add, view and delete services, bulk upload (CSV and JSON), match, feedback and admin pin/hide.
-- Added error handling (401, 404, 409 and 422) and one log line for every match request.
-- Wrote automated tests that run offline. All tests passed.
+No API key required.
 
----
+```bash
+curl http://localhost:8000/health
+```
 
-### 12 Oct 2026 — Evaluation, Docker files, README and first push
-
-- Built the evaluation script. The real-model run gave an average Precision@5 of 0.7688 on 16 queries, and 4 queries returned no results.
-- Prepared the Dockerfile and docker-compose and wrote the README.
-- Cleaned the repository and pushed the first version to GitHub.
+```json
+{"status": "ok"}
+```
 
 ---
 
-### 13 Oct 2026 — Demo and matching quality fixes
+### 6.3 Match — Find a Service
 
-- Showed the system to Tushar and discussed the next requirement: product data (laptops and mobiles) with the flow match, rank and recommend.
-- Raised the minimum similarity from 0.20 to 0.30 to remove weak word-overlap matches.
-- Improved the text used for embeddings and made the seed script refresh existing embeddings.
-- Updated the test queries to use cities that have the service category.
-- Fixed bulk CSV upload so a corrupt file returns a 422 error.
-- Pushed the changes to GitHub.
+Find a photography service in Mumbai under ₹5000.
+
+```bash
+curl -X POST http://localhost:8000/api/v1/match \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "professional photographer for wedding",
+    "item_type": "service",
+    "city": "Mumbai",
+    "budget": 5000
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "count": 3,
+  "returned": 3,
+  "items": [
+    {
+      "id": 42,
+      "name": "Wedding Photography Pro",
+      "category": "Photography",
+      "score": 0.87,
+      "price": 4500,
+      "reason": "Strong match for 'wedding photographer'. Available in Mumbai. Within your budget of ₹5000.",
+      "item_type": "service"
+    },
+    {
+      "id": 17,
+      "name": "Event & Portrait Studio",
+      "category": "Photography",
+      "score": 0.74,
+      "price": 3800,
+      "reason": "Good match for 'professional photographer'. Available in Mumbai. Within your budget.",
+      "item_type": "service"
+    }
+  ]
+}
+```
 
 ---
 
-### 14–15 Oct 2026 — More data and product matching
+### 6.4 Match — Find a Product
 
-- Expanded the service data and added product data (laptops and mobiles) with features such as RAM, storage, processor, 5G and camera.
-- Built product matching: the requirement text is turned into features, and products are ranked by how many requested features they meet. Each result shows matched and missing features, and the best product is recommended.
-- Added 40 products and tests for product matching. All tests passed.
+Find a laptop with 16 GB RAM and SSD under ₹80,000.
+
+```bash
+curl -X POST http://localhost:8000/api/v1/match \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "laptop with 16GB RAM and SSD for coding",
+    "item_type": "product",
+    "budget": 80000
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "count": 4,
+  "returned": 4,
+  "items": [
+    {
+      "id": 108,
+      "name": "Dell XPS 15",
+      "category": "Laptop",
+      "score": 0.91,
+      "price": 75000,
+      "reason": "Matched specs: 16GB RAM, SSD. Missing: none. Within your budget of ₹80000.",
+      "item_type": "product"
+    },
+    {
+      "id": 93,
+      "name": "Lenovo ThinkPad E15",
+      "category": "Laptop",
+      "score": 0.82,
+      "price": 62000,
+      "reason": "Matched specs: 16GB RAM, SSD. Within your budget.",
+      "item_type": "product"
+    }
+  ]
+}
+```
 
 ---
 
-### 16 Oct 2026 — One system for services and products, cleanup and push
+### 6.5 Match — Auto-detect (Service or Product)
 
-- Merged services and products into one system: one match API, one vector store, category-based routing.
-- Removed city, availability, stock and duration fields from the product data. Products now have only name, brand, category, price, specs and description.
-- Service matching was left unchanged and the service results stayed the same.
-- Removed files that were not needed, updated .gitignore and pushed the final code to GitHub.
+Let the system decide whether the query is for a service or a product.
+
+```bash
+curl -X POST http://localhost:8000/api/v1/match \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "I need a mobile phone with good camera under 25000",
+    "item_type": "any"
+  }'
+```
+
+The category router detects this as a product query and routes it to the product pipeline automatically.
+
+---
+
+### 6.6 Add a Service
+
+```bash
+curl -X POST http://localhost:8000/api/v1/records \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Home Cleaning Experts",
+    "category": "Cleaning",
+    "city": "Pune",
+    "remote": false,
+    "price": 800,
+    "duration_hours": 3,
+    "available": true,
+    "rating": 4.6,
+    "description": "Professional deep-cleaning service for apartments and villas."
+  }'
+```
+
+**Response:** `201 Created` with the new service object including its assigned `id`.
+
+---
+
+### 6.7 Bulk Upload Services (JSON)
+
+```bash
+curl -X POST http://localhost:8000/api/v1/records/bulk \
+  -H "X-API-Key: mysecretkey" \
+  -F "file=@data/services.json"
+```
+
+Also accepts `.csv`. A corrupt or invalid file returns `422 Unprocessable Entity`.
+
+---
+
+### 6.8 Submit Feedback
+
+```bash
+curl -X POST http://localhost:8000/api/v1/feedback \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "wedding photographer Mumbai",
+    "result_id": 42,
+    "result_type": "service",
+    "helpful": true,
+    "comment": "Exactly what I was looking for."
+  }'
+```
+
+---
+
+### 6.9 Pin a Service (Admin)
+
+Pinned services receive a ranking bonus and always appear near the top.
+
+```bash
+curl -X POST http://localhost:8000/api/v1/admin/override \
+  -H "X-API-Key: mysecretkey" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "service_id": 42,
+    "action": "pin"
+  }'
+```
+
+Use `"action": "hide"` to suppress a service from all results.
+
+---
+
+### 6.10 Run the Test Suite
+
+All tests run fully offline — no model download required.
+
+```bash
+pytest
+```
+
+To run a specific test file:
+
+```bash
+pytest tests/test_api_match.py -v
+```
+
+---
+
+### 6.11 Run the CLI Demo
+
+Prints a formatted table of ranked results for a set of sample queries.
+
+```bash
+python scripts/demo.py
+```
