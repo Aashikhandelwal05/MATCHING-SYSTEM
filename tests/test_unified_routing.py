@@ -60,12 +60,12 @@ def test_close_cross_type_categories_merge_results(client):
 def test_product_create_and_bulk_routes_create_embeddings(client):
     body = {"code": "POST-PROD", "name": "RAM Laptop", "brand": "HP", "category": "laptop",
             "price": 65000, "specs": {"ram_gb": 16}, "description": "Laptop for coding"}
-    created = client.post("/api/v1/products", json=body, headers=API_HEADERS)
+    created = client.post("/api/v1/records", json=body, headers=API_HEADERS)
     assert created.status_code == 201
     assert created.json()["name"] == "RAM Laptop"
     assert created.json()["id"] in client.app.state.vector_store.product_ids
-    csv_data = "code,name,brand,category,price,specs,description\nPOST-BULK,Phone,Test,mobile,25000,\"{}\",Smartphone\n"
-    uploaded = client.post("/api/v1/products/bulk", files={"file": ("products.csv", io.BytesIO(csv_data.encode()), "text/csv")}, headers=API_HEADERS)
+    csv_data = "code,name,brand,category,price,specs,description,item_type\nPOST-BULK,Phone,Test,mobile,25000,\"{}\",Smartphone,product\n"
+    uploaded = client.post("/api/v1/records/bulk", files={"file": ("products.csv", io.BytesIO(csv_data.encode()), "text/csv")}, headers=API_HEADERS)
     assert uploaded.status_code == 200
     assert uploaded.json()["inserted"] == 1
     assert len(client.app.state.vector_store.product_ids) == 2

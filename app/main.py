@@ -19,7 +19,7 @@ from app.config import settings
 from app.database import create_db_and_tables, engine
 from app.models import Service
 from app.product_models import Product
-from app.routers import admin, feedback, health, match, products, records
+from app.routers import admin, feedback, health, match, records
 from app.services.embedding import get_backend
 from app.services.category_service import CategoryIndex
 from app.services.embedding_check import load_versioned_embeddings
@@ -86,7 +86,6 @@ def create_app() -> FastAPI:
     app.include_router(health.router)            # /health (no prefix, no key)
     app.include_router(records.router, prefix=PREFIX)
     app.include_router(match.router, prefix=PREFIX)
-    app.include_router(products.router, prefix=PREFIX)
     app.include_router(feedback.router, prefix=PREFIX)
     app.include_router(admin.router, prefix=PREFIX)
 
